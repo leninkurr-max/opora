@@ -1,8 +1,8 @@
 <!doctype html><html lang="ru"><head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NZkaPe75bqoSDtFjATMeU+zmpeWIwE8Nf23UJ65VXi4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://bhltfndhqeoymuusclwa.supabase.co"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dzCZoaEzBi5RMwUoVwE5QiSGDqx0f9ksxOrAyhks3cU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://bhltfndhqeoymuusclwa.supabase.co"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#106f60"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png">
-<title>Опора 4.3 · Персональная школа</title><style>*{box-sizing:border-box}
+<title>Опора 5.0.1 · Персональная школа</title><style>*{box-sizing:border-box}
 :root{--bg:#f5f7f6;--panel:white;--ink:#172e32;--muted:#566b6e;--accent:#086e5c;--soft:#e2f3ed;--line:#dfe7e4;--bad:#a83d21;--btn:#096e5d;color-scheme:light}
 :root[data-theme=dark]{--bg:#122124;--panel:#1a3033;--ink:#eef7f7;--muted:#b0c7c7;--accent:#83e5cc;--soft:#214a43;--line:#345054;--bad:#ffb599;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
@@ -119,6 +119,17 @@ table{border-collapse:collapse;width:100%;margin-bottom:15px;table-layout:fixed}
 .agendaRow+.agendaRow{margin-top:0}
 .agendaRow+h3,details p+h3{margin-top:22px}
 @media(max-width:480px){.subjectHead{gap:8px}.days{grid-template-columns:repeat(7,minmax(0,1fr))}.days button{min-width:0}.subjectPanel .coverage,.weekCounts{font-size:.83rem}}
+
+.focus5,.route5,.reflection5{margin:14px 0;overflow-wrap:anywhere}
+.focus5{padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px}
+.focus5 p{margin:8px 0}.focus5 progress{width:100%;height:7px;accent-color:var(--accent)}
+.route5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:5px}
+.route5>div{display:flex;align-items:baseline;gap:10px;padding:8px;border-radius:10px}
+.route5 span,.here5{color:var(--accent);font-weight:650}.here5{background:var(--soft)}
+.explain5 ol{padding-left:24px}.explain5 li{margin:6px 0}.explain5 li::marker{font-weight:bold;color:var(--accent)}
+.reflection5{border-top:1px solid var(--line);padding-top:10px}
+.reflection5 button{font-size:.92em;min-height:44px;text-align:left}
+@media(max-width:600px){.focus5{padding:12px}.reflection5 .row button{flex:1 1 155px}}
 </style></head>
 <body><div id="warning" role="alert"></div><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><div id="paper"></div><script src="./sdk.js"></script><script>"use strict";const publicConfig={"site":"https://leninkurr-max.github.io/opora/","url":"https://bhltfndhqeoymuusclwa.supabase.co","key":"sb_publishable_FoMOa4vNDdwRms984VtplA_6gcktCva"};
 'use strict';
@@ -163,7 +174,7 @@ function grade(x,s){
  if(x.options)return x.options.includes(s)?{ok:x.a===s}:{err:'Выбери один вариант.'};
  let v=fraction(s);
  if(!Number.isFinite(v))return {err:'Нужно число, например −2,5, 1/3 или 2×10^3. Делитель должен отличаться от нуля.'};
- let ok=Math.abs(v-x.a)<= (x.eps||Math.max(1e-14,Math.abs(x.a)*1e-9));
+ let ok=Math.abs(v-x.a)<= (x.eps||Math.min(0.000001,Math.max(1e-14,Math.abs(x.a)*1e-9)));
  if(ok&&x.reduce){let m=normalize(s).match(/^(-?\d+)\s*\/\s*(\d+)$/);if(!m||gcd(+m[1],+m[2])!==1)return {err:'Значение верно. Запиши несократимую дробь через /.'}}
  return {ok}
 }
@@ -278,6 +289,9 @@ function validateProfile(s,bad,dateOK){
  }
  for(let r of Object.values(s.records)){
   let x=r.x;
+  if(r.feeling5!==undefined&&(!Number.isInteger(r.feeling5)||r.feeling5<0||r.feeling5>3||!dateOK(r.feelingDay5)))bad();
+  if(r.method5!==undefined&&!['simple','steps','rule'].includes(r.method5))bad();
+  if(r.role5!==undefined&&!['foundation','fast','home','repair','review','learn'].includes(r.role5))bad();
   if(r.runId!==undefined&&(!runs.get(r.runId)?.codes.includes(r.code)||typeof r.runId!=='string'))bad();
   if(r.reserved&&r.runId&&r.reserved!==r.runId)bad();
   for(let a of r.attempts){
@@ -297,6 +311,7 @@ function validateProfile(s,bad,dateOK){
   if(r.attempts.some(a=>a.solutionSeen!==undefined&&typeof a.solutionSeen!=='boolean'))bad();
   if(r.alternatives&&(!Array.isArray(r.alternatives)||r.alternatives.some(x=>!Array.isArray(x.attempts)||!Array.isArray(x.revisions)||x.attempts.some(a=>typeof a.answer!=='string'||typeof a.ok!=='boolean'||!dateOK(a.day)||!Number.isSafeInteger(a.at)))))bad();
   r.attempts.forEach(stamp);stamp(r.difficulty);
+  if(r.reviewDay501!==undefined&&!dateOK(r.reviewDay501))bad();
   if(r.selfAt!==undefined&&!Number.isSafeInteger(r.selfAt))bad();
   if(r.notes.some(n=>n.field!==undefined&&!fields.includes(n.field)))bad();
   if(r.fractionParts&&(!Array.isArray(r.fractionParts)||r.fractionParts.length!==2||!r.fractionParts.every(v=>typeof v==='string')))bad();
@@ -420,7 +435,7 @@ const records=()=>Object.values(db.records), byCode=c=>db.records[c], run=()=>db
 const scoredFirst=r=>r.unscored?undefined:first(r),skippedOnly=r=>r.forgot&&!scoredFirst(r)&&!r.uncertain;
 function record(x){
  x={...x,hints:hintsFor(x),semantic:identity(x)};if(worked(x))x.sample=true;if(!x.repeat&&records().some(r=>r.x.id===x.id&&exposed(r)&&identity(r.x)===identity(x)))x.repeat=true;let code;do{code=x.id[0]+String(++db.seq).padStart(3,'0')+'-'+uid().slice(0,7)}while(byCode(code));
- db.records[code]={code,prepared:true,x:clone(x),created:day(),draft:'',answer:'',confidence:'',hint:0,help:'',notes:[],imports:[],attempts:[]};return code
+ db.records[code]={code,edition:5,prepared:true,x:clone(x),created:day(),draft:'',answer:'',confidence:'',hint:0,help:'',notes:[],imports:[],attempts:[]};return code
 }
 function note(r,text,source='Моя заметка'){let n={id:uid(),day:day(),text,source};r.notes.push(n);return n.id}
 // A logical event sequence is independent of timezone and clock drift.
@@ -544,6 +559,10 @@ function operation(x){
 function exposed(r){return !r.prepared||!!(r.shown||r.reviewed||first(r)||r.seen||r.hint||r.self||r.forgot||r.draft||r.answer)}
 function correctionFor(r){
  let a=scoredFirst(r);if(!a||a.ok)return;
+ if(r.x.id==='M8'&&r.x.t<4){
+  const tests=powerSkills5[r.x.t].map(k=>attempts('M8').find(t=>confirmedAfter(t,r)&&(t.x.t===k||t.x.t===r.x.t)&&identity(t.x)!==identity(r.x)&&!t.x.repeat&&!worked(t.x)&&good(t)&&!first(t).assisted));
+  return tests.every(Boolean)?tests.at(-1):undefined
+ }
  return attempts(r.x.id).find(t=>confirmedAfter(t,r)&&operation(t.x)===operation(r.x)&&identity(t.x)!==identity(r.x)&&!t.x.repeat&&!worked(t.x)&&good(t))
 }
 function fixed(r){return !!correctionFor(r)}
@@ -554,6 +573,19 @@ function stat(id){
  return statCache.get(id)
 }
 function computeStat(id){
+ const raw=practiceStat5(id);
+ if(!db.runs.some(a=>a.topic===id&&(a.path5||a.fast5))){
+  // Legacy practice has its own schedule. A transfer there only proves recognition.
+  if(writingTopics501.has(id)&&raw.level===4&&byCode(raw.transfer?.code)?.edition===5)
+   return {...raw,status:'Закреплено распознавание'};
+  return raw
+ }
+ const h=skillProfile(id,raw);
+ const level=h.mastered?4:h.complete?3:h.next.gap?1:h.started?2:0;
+ const transfer=h.proof?{code:h.proof,day:first(byCode(h.proof)).day}:h.legacyMaster?raw.transfer:null;
+ return {...raw,level,transfer,due:h.due,status:states[level],trained:h.complete||''}
+}
+function practiceStat5(id){
  let orderedRows=practiceEvents(id),all=orderedRows.filter(r=>!r.difficulty),unique=new Map(),level=0,due='',step=0,trained='',secured=false;
  const related=records().filter(r=>r.x.id===id&&!r.pending),self=related.filter(r=>r.self&&r.x.t!==99),forgot=related.filter(r=>r.difficulty);
  let transfer=null,basis=[],seen=new Set(),recent=[];
@@ -614,7 +646,7 @@ function week({offset=0,reserved=[],target=studyTarget}={}){
  }
  return days
 }
-function todayLesson(id){
+function fixedToday(id){
  const minutes=db.prefs.minutes,review=[],budget=minutes===10?1:3;
  for(let l of dueList()){
   if(l.id===id)continue;
@@ -622,7 +654,7 @@ function todayLesson(id){
   if(x)review.push(x);
   if(review.length===budget)break
  }
- let before=db.runs.length,a=minutes===10?drill(id,1,'Урок',0):session(id);
+ let before=db.runs.length,a=minutes===10?drill(id,1,'Урок',0):fixedSession(id);
  if(a.kind!=='Урок'||db.runs.length===before)return a;
  a.daily=true;a.introAt=review.length;a.codes.unshift(...review.map(x=>record(x)));a.codes.forEach(c=>byCode(c).runId=a.id);a.i=0;
  return a
@@ -642,7 +674,7 @@ function candidatePool(id,reserved){
  for(let r of assigned)if(active.has(r.code))occupied.add(identity(r.x));
  return {assigned,occupied,known:new Set(assigned.map(r=>identity(r.x)))}
 }
-function selectVariant(id,types,offset=0,forDiagnosis=false,reserved=[],target=null){
+function selectVariant(id,types,offset=0,forDiagnosis=false,reserved=[],target=null,releaseHeld=false){
  const {assigned,occupied,known}=candidatePool(id,reserved),l=course[id];
  let later=assigned.some(r=>scoredFirst(r)&&first(r).day<day()&&!r.pending);
  let fallback=[],held=[],unused=[],busy=[];
@@ -661,6 +693,7 @@ function selectVariant(id,types,offset=0,forDiagnosis=false,reserved=[],target=n
   }
  }
  if(unused.length)return unused[0];
+ if(releaseHeld&&held.length)return held[0];
  if(fallback.length){
   const last=new Map(assigned.map((r,i)=>[identity(r.x),i]));
   fallback.sort((x,y)=>last.get(identity(x))-last.get(identity(y)));
@@ -679,6 +712,13 @@ function variant(id,t,offset=0,forDiagnosis=false,reserved=[]){
 function allTypes(id){return course[id].tasks.map((_,t)=>t)}
 function planned(id,reserved=[]){
  let s=stat(id),recent=s.recent.map(r=>r.x.t);
+ if(db.runs.some(a=>a.topic===id&&(a.path5||a.fast5))){
+  const h=skillProfile(id,s);
+  if(!h.complete){
+   const z=h.next.gap||h.next.wins?h.next:h.path.findLast(k=>k.wins)||h.next;
+   return select5(id,z,reserved,'review')
+  }
+ }
  let issue=s.wrong.slice().reverse().find(r=>!fixed(r));
  let types=allTypes(id).filter(t=>!make(id,t,0).rubric);
  const count=t=>recent.filter(n=>n===t).length;
@@ -696,6 +736,7 @@ function relatedTask(r,reserved=[]){
  return selectVariant(x.id,[x.t],0,false,reserved,operation(x))
 }
 function repetition(id,t,source){
+ if(!source&&t===''&&db.runs.some(a=>a.topic===id&&(a.path5||a.fast5))&&skillProfile(id).complete){let x=nextExercise5(id,true);if(x)return start(id,'Повторение',1,[x])}
  let x=source?relatedTask(source):t===''?planned(id):selectVariant(id,[Number(t)]);
  if(!x)return busyPractice(id);
  let xs=[x];
@@ -709,7 +750,7 @@ function busyPractice(id){
 }
 function start(topic,kind,mode,xs,activate=true){
  if(xs.some(x=>!x))return busyPractice(topic);
- let a={id:uid(),topic,kind,mode,codes:xs.map(x=>record(x)),i:0,date:day(),minutes:db.prefs.minutes};a.codes.forEach(c=>byCode(c).runId=a.id);if(kind==='Домашняя работа')a.codes.forEach(c=>byCode(c).reserved=a.id);if(mode===2)a.codes.forEach(c=>byCode(c).pending=true);db.runs.push(a);if(activate)db.current=a.id;return a
+ let a={edition:5,id:uid(),topic,kind,mode,codes:xs.map(x=>record(x)),i:0,date:day(),minutes:db.prefs.minutes};a.codes.forEach(c=>byCode(c).runId=a.id);if(kind==='Домашняя работа')a.codes.forEach(c=>byCode(c).reserved=a.id);if(mode===2)a.codes.forEach(c=>byCode(c).pending=true);db.runs.push(a);if(activate)db.current=a.id;return a
 }
 function drill(id,count,kind='Практика',mode=1,activate=true,ids=[id]){
  let xs=[],countBy={};
@@ -732,9 +773,9 @@ function homework(id){
   if(waiting&&taken+10>(course[id].bankSize||24)){waiting.shared=true;return waiting}
  }
  let old=attempts().reverse().find(r=>r.x.id!==id)?.x.id;return drill(id,5,'Домашняя работа',2,false,old?[id,id,id,id,old]:[id])}
-function finish(a){if(a.end)return;a.end=day();for(let c of a.codes){let r=byCode(c);delete r.pending;delete r.reserved;if(skippedOnly(r)&&!r.difficulty)r.difficulty={...newEvent(r.x.id),day:a.end,at:clock().getTime()}}if(a.kind==='Урок'&&!a.hw){
- let sheet=db.runs.find(w=>w.sourceLesson===a.id)||homework(a.topic);
- if(sheet.kind==='Домашняя работа'){a.hw=sheet.id;sheet.sourceLesson??=a.id}
+function finish(a){if(a.end)return;if(!a.edition&&a.kind==='Урок')a.path5=true;a.edition=5;a.end=day();for(let c of a.codes){let r=byCode(c);delete r.pending;delete r.reserved;if(skippedOnly(r)&&!r.difficulty)r.difficulty={...newEvent(r.x.id),day:a.end,at:clock().getTime()}}if(a.kind==='Урок'&&!a.hw){
+ let sheet=db.runs.find(w=>w.sourceLesson===a.id)||(a.path5?homework5(a):homework(a.topic));
+ if(sheet?.kind==='Домашняя работа'){a.hw=sheet.id;sheet.sourceLesson??=a.id}
  }if(db.current===a.id)db.current=''}
 const modes=['Учусь','Закрепляю','Проверяю себя'];
 function restricted(a=run(),r=current()){return a&&!a.end&&(a.mode===2||a.mode===1&&(!scoredFirst(r)||!r.confidence))}
@@ -765,8 +806,8 @@ function courseView(){
  for(const a of db.runs){
   if(a.end){
    completed.push(a);
-   if(lessonEvidence(a))passed.add(a.topic);
-   else if(a.kind==='Урок')interrupted.add(a.topic)
+   if(lessonEvidence(a)&&a.edition!==5)passed.add(a.topic);
+   else if(a.kind==='Урок'&&!lessonEvidence(a))interrupted.add(a.topic)
   }else if(hasStarted(a)){
    open.push(a);
    if(a.kind==='Урок')lessons.set(a.topic,a)
@@ -778,7 +819,7 @@ function courseView(){
  for(const k of Object.keys(subjects))groups[k]={ids:[],passed:0,mastered:0,correct:0,total:0,aided:0};
  for(const l of ordered()){
   const id=l.id,s=stat(id),g=groups[id[0]],review=s.due&&s.due<=day();
-  const t={id,s,passed:passed.has(id),mastered:s.level===4,open:lessons.get(id),review,skipped:!passed.has(id)&&interrupted.has(id)};
+  const h=skillProfile(id,s);const t={id,s,h,old:passed.has(id),passed:passed.has(id)||h.core,mastered:h.mastered,open:lessons.get(id),review:!!h.due&&h.due<=day(),skipped:!passed.has(id)&&interrupted.has(id)};
   topics.set(id,t);g.ids.push(id);g.passed+=Number(t.passed);g.mastered+=Number(t.mastered);
   for(const r of s.all){
    if(r.x.sample)continue;
@@ -786,6 +827,7 @@ function courseView(){
   }
  }
  function target(k,used=[]){
+  const focus=continue5();if(focus&&focus.id[0]===k&&!used.includes(focus.id))return focus.id;
   const pool=groups[k].ids.map(id=>topics.get(id)),ready=pool.filter(t=>course[t.id].pre.every(id=>topics.get(id).s.level>=2));
   const pick=fn=>ready.find(t=>!used.includes(t.id)&&fn(t));
   return (pick(t=>t.s.level===1)||pick(t=>t.skipped&&!t.mastered)||
@@ -800,7 +842,7 @@ function weekView(v=courseView()){
  const todayRuns=recent.filter(a=>a.end===today),lessons=v.open.filter(a=>a.kind==='Урок');
  const occupied=lessons.length>0||todayRuns.some(a=>a.kind==='Урок');
  const days=week({offset:occupied?1:0,reserved:lessons.map(a=>a.topic),target:v.target});
- const next=days.find(d=>d.on);
+ const next=days.find(d=>d.on),focus=continue5();if(!lessons.length&&focus)next.id=focus.id;
  if(occupied){days.pop();days.unshift({date:today,wd:clock().getDay(),id:'',on:db.prefs.days.includes(clock().getDay())})}
  return {days,recent,todayRuns,next,open:v.open,active:v.active}
 }
@@ -988,6 +1030,8 @@ function resistanceAdvice(fail,probes){
  return [units?'M7':'P1','Для вывода не хватает ответов. '+(units?'Ток переведён верно. ':'Переведи '+amount+' в амперы. ')+(formula?'Подставь ток в выбранную формулу.':'Выбери выражение для R из U = I · R. Нужно умножить U на I или разделить U на I?')+' Проверь, что при умножении сопротивления на ток получается исходное напряжение.']
 }
 function recommend(a){
+ if(['Повторение','Практика','Домашняя работа'].includes(a.kind)&&db.runs.some(b=>b.topic===a.topic&&(b.path5||b.fast5))&&!skillProfile(a.topic).complete)return advice5(a);
+ if(a.path5||a.fast5||a.edition===5&&a.kind==="Урок")return advice5(a);
  let rs=a.codes.map(byCode),probes=rs.filter(r=>r.probe),fail=rs.find(r=>scoredFirst(r)&&!first(r).ok||r.forgot);
  if(rs.every(r=>r.forgot)){let simple=prerequisite(a.topic);return [simple,'Начни с короткого шага «'+title(simple)+'». Для забытых тем назначено повторение без штрафа за неверный ответ.']}
  if(a.base&&fail?.x.id==='P3'&&!fail.probe&&operation(fail.x)==='resistance-mA')return resistanceAdvice(fail,probes);
@@ -998,7 +1042,7 @@ function recommend(a){
  return [follow,'Сверь обоснование ниже с образцом. За текст баллы не начисляются. Следующая тема — «'+title(follow)+'».']}
  return bad?[bad.x.id,'Начни с вопроса '+bad.code+'. '+hintsFor(bad.x)[0]]:rs.every(good)?[nextTopic(a.topic[0]),'С этим блоком справился. Попробуй следующую тему или смешанную работу.']:[a.topic,'Остались вопросы без ответа. Начни с вводного примера.']
 }
-function session(id){
+function fixedSession(id){
  let m=db.prefs.minutes;
  if(id==='P1'&&m===30&&db.runs.some(a=>a.base&&a.end&&recommend(a)[0]==='P1')){
  let tasks=[variant(id,1),variant(id,0),variant('P3',0),variant(id,2),variant(id,3),variant('P3',1)];return start(id,'Урок',0,tasks.slice(0,m===10?1:m===30?4:6))
@@ -1614,6 +1658,111 @@ const morePhrases={
 37:'Почему при вычитании 7 меняется знак?~Как сложить 1/3 и 1/4, если сетки разные?~Как проверить единицы в P = UI?~Можно ли разделить на x, если x может быть нулём?|Решите за меня~Тема трудная~С чего вообще начать учёбу?~Дайте готовый ответ'
 };
 
+// Fresh material, indexed by the two answer columns in language.js.
+// Each half of a column is reserved for a different operation.
+const reservePhrases5={
+7:'в комнат_ мастера|на верхней полк_|о дальней поездк_|на лесной тропк_ / о прочност_ стали|в старой тетрад_|на площад_ у вокзала|о скорост_ поезда',
+10:'Смена (не)началась|Мы (не)спешим|Прибор (не)исправляли|Он (не)ответил / Я (не)взлюбил этот шум|Команда (не)годовала|Мне (не)здоровится|Он (не)навидит ложь',
+11:'Цех пуст _ но светел|Привезли гайки _ шайбы|Он не спорил _ а объяснял|Купили хлеб _ сыр и молоко / Нужны винты _ и гайки|Возьми мел _ или маркер|Пиши ясно _ и кратко|Я встал _ и вышел',
+13:'кожа_ый ремень|глиня_ая ваза|гуси_ое перо|ледя_ая корка / каме_ая стена|оловя_ый солдатик|стекля_ая трубка|со_ый кот',
+14:'Бегущий спортсмен|Светящийся экран|Гудящий мотор|Текущая вода / Собранная модель|Проверенный ответ|Измеренный ток|Прочитанный текст',
+15:'Сняв очки, мастер улыбнулся|Уходя, мастер погасил свет|Подумав, мастер согласился|Глядя на схему, мастер кивнул / Обдумав ответ, ученик встал|Закончив опыт, ученик сел|Улыбаясь, ученик вошёл|Проверив расчёт, ученик ответил',
+17:'Вероятно дождь скоро кончится|По-моему опыт удался|К счастью все успели|Во-первых проверь дату / Вчера все успели|Сегодня дождя нет|На столе лежал прибор|Вечером стало прохладно',
+18:'Сигнал _ меняется|Я _ возражаю|Ветер _ стихает|Он _ пришёл / Не зажглась _ одна лампа|Нет _ одного винта|Он не сказал _ слова|Не видно _ звезды',
+19:'Дежурный (то)же вошёл|Я (то)же замёрз|Они (то)же ответили|Мастер (то)же устал / Купил (то)же издание, что и ты|В (то)же утро|Решил (то)же задание, что и я|Увидел (то)же самое',
+21:'Замерив ток, я сделал запись|Запись последовала за измерением|Сперва замер, затем запись|Измерили, прежде чем записать / Записав дату, я измерил ток|После записи провели замер|Сначала записали номер, потом измерили ток|До измерения записали время',
+22:'Пол мокрый из-за дождя|Свет погас, потому что оборвался провод|Стекло треснуло от удара|Из-за мороза пруд замёрз / После обеда пошёл снег|Солнце село, фонарь загорелся|Стемнело, потом мы ушли|Сначала ветер, затем дождь',
+24:'Датчик … ключевую роль|Цвет … второстепенную роль|Форма … заметную роль|Шум … решающую роль / Напряжение … значение|Запись … смысл|Размер … большое значение|Прибор … шкалу',
+26:'Вопреки прогнозу|Согласно плану работ|Навстречу гостю|Благодаря поддержке / Вблизи вокзала|Около здания|Вместо ответа|После лекции',
+27:'Когда я вошёл все замолчали|Я понял что ошибся|Мы ушли когда стемнело|Хотя шёл дождь мы вышли / Книга которую я взял исчезла|Я узнал что поезд ушёл когда вернулся домой|Провод который мы нашли цел|Город где я вырос изменился',
+28:'Повторить ещё раз заново|Главная суть дела|Вернуться обратно|Свободная вакансия / Перечитать условие|Основная причина|Точная оценка|Новый сотрудник',
+29:'Измерили 6, 6 и 6 В|Получили 3 Ом трижды|Длительности 1 с, 1000 мс, 1 с|Токи 1 А, 1 А, 1000 мА / Известны только 2 и 2 В|Получили 6, 7 и 6 В|Токи 1 А, 1 мА, 1 А|Известно только среднее',
+32:'Запиши при I < 4 А. Ток 3 А|Запиши нечётное число. Дано 5|Запиши при t ≤ 3 с. Время 3 с|Запиши отрицательное число. Дано −2 / Запиши при I < 4 А. Ток 4 А|Запиши нечётное число. Дано 6|Запиши при t ≤ 3 с. Время 4 с|Запиши отрицательное число. Дано 0',
+36:'Напряжение 6 В и 8 В|Сначала 1 В, потом 900 мВ|Оба раза 24 В|Напряжение уменьшилось с 9 до 7 В / Напряжение не изменилось|Ток был 4 А и 5 А|Напряжение стало 6 В|Показания 2 и 8 без указания единиц',
+37:'Почему при 4x = 8 я делю на 4?|Получил 5 А. Как проверить единицы?|Почему при 10⁻² делим на 100?|Вычел 2 из обеих частей. Как проверить знак? / Очень трудно|Хочу всё понять|Нужна подсказка|Покажите весь ответ'
+};
+function transfer501(id,t,reserved,base){
+ const {assigned,known,occupied}=candidatePool(id,reserved);
+ const used=assigned.filter(r=>r.x.t===t);
+ function wrap(item){
+  const x={...item,id,t,tag:id+'.'+t,unit:item.u||'',v:course[id].version,transfer501:true};
+  x.semantic=identity(x);x.hints=hintsFor(x);
+  if(!known.has(x.semantic)&&!occupied.has(x.semantic))return x
+ }
+ const extra=course[id].extra501;
+ if(extra)for(let i=0;i<4;i++){const x=wrap(extra(t,i));if(x)return x}
+ // Never certify by recalling an old answer. After a pause ask for a new comparison.
+ const last=used.filter(r=>!r.x.repeat&&exposed(r)).at(-1);
+ const wait=last&&(first(last)?.day||last.shown||last.created)>=day()&&
+  (extra&&!last.x.comparison501||used.filter(r=>r.x.transfer501&&r.created===day()).length>=3);
+ if(wait)return base?{...base,pause501:true}:null;
+ if(id==='M35'&&t===0){
+  const k=11+used.length+reserved.length;
+  return wrap({q:'x² − '+(k-2)+'x − '+(2*k)+' = 0. Найди оба корня. Введи через точку с запятой.',a:'-2;'+k,roots:[-2,k],
+   how:'Сумма корней равна '+(k-2)+', произведение равно −'+2*k+'. Раскроем (x + 2)(x − '+k+'). Получится исходное выражение. Корни −2 и '+k+'.',hints:make(id,t,0).hints})
+ }
+ if(id==='P54'){
+  const n=used.length+reserved.length+1,R=28+n,i=t===2?3:2;
+  const x=make(id,t,0);
+  return wrap(num((!t?'Выбери две точки и найди сопротивление по наклону.':t===1?'При каком токе напряжение равно '+i*R+' В? Выбери точку.':'Выбери точку при токе 3 А и найди мощность.')+' На деление 1 А и '+R+' В.',[R,i,9*R][t],['Раздели изменение напряжения на изменение тока.','Раздели заданное напряжение на сопротивление.','Умножь 3 А на напряжение в точке C.'][t],x.unit,null,{iv:{step:1,target:i,R},hints:x.hints}))
+ }
+ const items=[],keys=new Set();
+ for(let i=0;i<80;i++){
+  const x=make(id,t,i),key=identity(x);
+  if(keys.has(key)||occupied.has(key)||x.rubric||x.roots||worked(x))continue;
+  keys.add(key);items.push(x)
+ }
+ // Canonical pairs. A change of order or a shuffled distractor is not a new problem.
+ for(let j=1;j<items.length;j++)for(let i=0;i<j;i++){
+  const a=items[i],b=items[j];
+  if(a.unit!==b.unit||!!a.options!==!!b.options)continue;
+  const q='I. '+a.q+'  II. '+b.q;
+  const why='I. '+a.how+'  II. '+b.how;
+  let x;
+  if(a.options){
+   const aa=a.options.find(k=>k!==a.a),bb=b.options.find(k=>k!==b.a);
+   const options=[a.a,aa].flatMap(u=>[b.a,bb].map(v=>u+' / '+v));
+   const shift=(i+2*j+used.length)%4;
+   x=wrap({...choice('Реши оба задания. Выбери пару ответов в порядке I / II. '+q,options[0],options.slice(shift).concat(options.slice(0,shift)),why),reason:true,hints:[a.hints[0],b.hints[0]]})
+  }else if(Number.isFinite(a.a)&&Number.isFinite(b.a)&&a.a!==b.a){
+   const diff=a.a-b.a;
+   if(!grade({a:diff},String(exact(diff))).ok)continue;
+   x=wrap(num('Реши оба задания и запиши только разность результатов I минус II. '+q,diff,why+' Разность равна '+exact(a.a)+' − ('+exact(b.a)+') = '+exact(diff)+'.',a.unit,null,{hints:[a.hints[0],b.hints[0]]}))
+  }
+  if(x)return {...x,comparison501:true}
+ }
+ // After all pairs, check a new three-part comparison. Do not convert a replay to a win.
+ for(let k=2;k<items.length;k++)for(let j=1;j<k;j++)for(let i=0;i<j;i++){
+  const a=items[i],b=items[j],c=items[k];
+  if(a.unit!==b.unit||a.unit!==c.unit)continue;
+  const q='I. '+a.q+'  II. '+b.q+'  III. '+c.q,how='I. '+a.how+'  II. '+b.how+'  III. '+c.how;
+  let x;
+  if(a.options&&b.options&&c.options){
+   const parts=[a,b,c],correct=parts.map(v=>v.a).join(' / ');
+   const options=parts.map(u=>parts.map(v=>v===u?v.options.find(o=>o!==v.a):v.a).join(' / '));
+   options.splice((used.length+j)%4,0,correct);
+   x=wrap({...choice('Выбери ответы в порядке I / II / III. '+q,correct,options,how),reason:true,hints:[a.hints[0],b.hints[0]]})
+  }else if([a,b,c].every(u=>Number.isFinite(u.a))){
+   const sum=a.a+b.a+c.a;
+   if(!grade({a:sum},String(exact(sum))).ok)continue;
+   x=wrap(num('Запиши сумму трёх результатов. '+q,sum,how+' Сумма равна '+exact(sum)+'.',a.unit,null,{hints:[a.hints[0],b.hints[0]]}))
+  }
+  if(x)return {...x,comparison501:true}
+ }
+ return base?{...base,pause501:true}:null
+}
+function reserved501(id,t){
+ return db.runs.find(a=>!a.end&&a.kind==='Домашняя работа'&&a.codes.some(c=>{
+  const r=byCode(c);return r.x.id===id&&r.x.t===t&&!r.x.repeat&&!r.forgot&&!first(r)
+ }))
+}
+function reserveNotice501(r){
+ const x=r.x;if(!x.repeat&&!x.transfer501)return '';
+ const sheet=reserved501(x.id,x.t);
+ return (x.pause501?call('На сегодня новые условия закончились. Здесь можно потренироваться без зачёта. Завтра открой тему снова для контрольного сравнения.'):'')+
+  (sheet&&sheet.id!==r.runId?call('Новые примеры этого шага есть в домашней работе. '+btn('Открыть лист','resume '+sheet.id)):'')
+}
+
 // Harder transfer cases are kept after the original twelve sentences.
 const suffixes=[
  'Мотор может останови|ться','Экран включи|тся через минуту','Датчик нагревае|тся','Нужно сверя|ться с таблицей',
@@ -1655,8 +1804,18 @@ function language(n,instruction,labels,sets,guide,explain){
  const bank=[groups,extra].map(rows=>rows.flatMap((g,i)=>g.map(q=>({q,a:answers[i]}))));
  const size=bank[0].length;
  const read=i=>bank[Math.floor(i/size)%2][(i*5+n)%size];
- function auto(t){return i=>{
-  let {q,a}=read(2*i+t);
+ if(reservePhrases5[n]){
+  const cols=reservePhrases5[n].split(' / ').map(s=>s.split('|'));
+  if(cols.length!==2||cols.some(c=>c.length!==4))throw Error(l.id);
+  l.extra501=(type,i)=>{
+   const t=n===37?type-1:type,k=(i+n+t)%2;
+   let x=auto(t)(i,{q:cols[k][2*t+Math.floor(i/2)],a:answers[k]});
+   if(i%2)x.options.reverse();
+   return x
+  }
+ }
+ function auto(t){return (i,example)=>{
+  let {q,a}=example||read(2*i+t);
   let resolved=n>=7&&n<=9?'Восстановим запись «'+q.replace('_',a)+'». ':a+'. ';
   let text=instruction+' «'+q+'»',key=a,opts=answers.slice(),tips=[guide,l.secondHint];
   if(t===1){
@@ -2207,6 +2366,354 @@ function diagram(x,r){
  return svg(s,'График U(I). '+ivLabels(x).join('. '),222)+(r?row(...[1,2,3,4].map(i=>btn('ABCD'[i-1],'point '+i,selected.includes(i)?'active':'','aria-pressed="'+selected.includes(i)+'" '+(r.locked||r.done?'disabled':''))))+'<p role="status">'+(selected.length?selected.map(i=>ivLabels(x)[i-1]).join(' · '):'Отметь '+(x.t?'точку':'две точки')+' кнопками под графиком.')+'</p>':'')
  }
  return x.diagram?svg(circuit(x.diagram),x.q):x.plot?svg(chart(t=>x.plot[0]*t+x.plot[1],-5,5,0),x.q):''}
+
+// Append only. M8.0–M8.3 remain valid in old journals and in practice.
+const powerGuide=[
+ ['Смысл степени','Запись 3^4 сокращает 3·3·3·3. Это четыре одинаковых множителя.','3·3 = 9 → 9·3 = 27 → 27·3 = 81. Четыре тройки в сумме дали бы только 12.','Представь четыре места. В каждое впиши 3, между ними поставь знаки умножения.'],
+ ['Основание и показатель','В 7^2 основание 7 говорит, что повторяем, показатель 2 — сколько раз.','7^2 = 7·7 = 49. При перестановке 2^7 = 128.','Большое число заполняет места, маленькое их считает.'],
+ ['Положительные степени десяти','Каждое умножение на 10 делает единицы десятками.','10^1 = 10 → 10^2 = 10·10 = 100. У единицы справа столько нулей, каков показатель.','Начни с единицы и приписывай справа по одному нулю за шаг.'],
+ ['Нулевая степень','Уменьшая показатель на один, делим результат на основание. Так сохраняется правило соседних степеней.','100 → 10 → 1. Значит, 10^0 = 1. Для любого ненулевого b также b^0 = b/b = 1.','От десяти шагни назад. Десять разделить на десять — один. Ноль обозначает число шагов от единицы.'],
+ ['Отрицательные степени','Продолжим деление за единицей. Минус у показателя указывает направление, само число положительно.','1 → 0,1 → 0,01 → 0,001. Значит, 10^−3 = 1/1000.','Вместо единицы возьми рубль. Две ступени вниз дают одну копейку.'],
+ ['Десятичная запятая','При умножении на 10 каждый разряд становится в десять раз крупнее, при делении — мельче.','6,4·10^−2 = 6,4 / 100 = 0,064. Запятая на два места влево. 6,4·10^2 = 640.','Сначала реши, должно число вырасти или уменьшиться. Свободные места заполни нулями.'],
+ ['Стандартная запись','Пишем a·10^k. У ненулевого числа оставляем одну значащую цифру до запятой, поэтому 1 ≤ |a| < 10.','45 600 = 4,56·10^4. Сдвиг влево компенсируем умножением. 0,00456 = 4,56·10^−3.','Чтобы найти a, раздели число на указанную степень. Умножь обратно для проверки.'],
+ ['Произведение','В произведении степени с одинаковым основанием собираются в одну цепочку множителей.','10^2·10^4 = (10·10)·(10·10·10·10) = 10^6. Складываем показатели, коэффициенты умножаем.','Сосчитай все десятки в двух цепочках вместе.'],
+ ['Частное','При делении одинаковые множители сверху и снизу сокращаются парами.','10^4 / 10^2 = 10^2. При обратном порядке 10^2 / 10^4 = 10^−2. Из верхнего показателя вычитаем нижний.','Зачеркни по одной десятке сверху и снизу. Остались только нижние? Получилась дробь.'],
+ ['Сумма и разность','При сложении и вычитании приведи слагаемые к одному масштабу, как рубли и копейки. Меняй коэффициенты. Вычитание показателей работает при делении.','2·10^4 − 10^3 = 20·10^3 − 1·10^3 = 19·10^3 = 19 000. А 3·10^−3 + 4·10^−4 = (30 + 4)·10^−4 = 0,0034.','Двадцать тысяч минус одна тысяча — девятнадцать тысяч. Единица счёта осталась той же.'],
+ ['Приставки единиц','Приставка заменяет множитель. Кило означает 10^3, милли — 10^−3, микро — 10^−6.','8 кОм = 8000 Ом. 80 мА = 0,08 А. 80 мкВ = 0,00008 В. Для обратного перевода дели на множитель.','Запиши приставку словами. В одной тысячной тысяча миллионных. Поэтому милли и микро различаются в тысячу раз.'],
+ ['Показания приборов','Перед сравнением приведи показания к одной единице. Направление изменения выбери по вопросу.','Было 600 мкВ, стало 2 мВ. В микровольтах это 2000 − 600 = 1400 мкВ. В вольтах прирост равен 0,0014 В.','Перепиши обе строки с одинаковыми буквами справа. Лишь затем сравни числа.']
+];
+function powerExercise(t,n){
+ const b=2+n%6,k=2+Math.floor(n/6)%3,D=10**k,j=2+n%5,h=1+Math.floor(n/5)%4;
+ const q=(question,a,why,unit='')=>num(question,a,why,unit,v=>Math.abs(v-a)<1e-12,{hints:[powerGuide[t===12?9:t>=13?10:t][3],powerGuide[t===12?9:t>=13?10:t][1]]});
+ switch(t){
+ case 0:return q('Вычисли '+b+'^'+k+'.',b**k,Array(k).fill(b).join('·')+' = '+b**k+'. Показатель задаёт число множителей.');
+ case 1:{let a=12+Math.floor(n/2),p=2+n%6;return q('В числе '+a+'^'+p+' укажи '+(n%2?'основание.':'показатель.'),n%2?a:p,'Повторяем '+a+', всего множителей '+p+'.')}
+ case 2:{let p=1+(n+2)%7,c=1+Math.floor(n/7);return q('Запиши числом '+(c===1?'':c+'·')+'10^'+p+'.',c*10**p,'Единица и '+p+' нулей дают '+10**p+'. Умножь на '+c+'.')}
+ case 3:{let c=n+7;return q('Найди '+c+'·10^0.',c,'10^0 = 10 / 10 = 1. Осталось '+c+'·1.')}
+ case 4:{let p=1+(n+3)%6,c=1+Math.floor(n/6);return q('Запиши десятичной дробью '+(c===1?'':c+'·')+'10^−'+p+'.',c/10**p,'Делим '+c+' на '+10**p+'. Знак результата положительный.')}
+ case 5:{let c=(30+n)/10,p=n%2?k:-k;return q('Вычисли '+f(c)+'·10^'+p+'.',c*10**p,'Сдвиг на '+k+' '+(p>0?'вправо':'влево')+' даёт '+f(c*10**p)+'.')}
+ case 6:{let c=(1202+n%800)/1000,p=n%2?-3:4;return q(f(c*10**p)+' = a·10^'+p+'. Найди a.',c,'Раздели обе части на 10^'+p+'. Проверь, что '+f(c)+' между 1 и 10.')}
+ case 7:case 8:{let mul=t===7,u=mul?2+n%4:j+3,v=mul?1+(2+Math.floor(n/4))%4:h+1,p=mul?u+v:u-v;
+ return q('Вычисли 10^'+u+(mul?' · ':' / ')+'10^'+v+'.',10**p,'Показатель равен '+u+(mul?' + ':' − ')+v+' = '+p+'. Получаем 10^'+p+' = '+f(10**p)+'.')}
+ case 9:{let c=2+n%8,p=2+(1+Math.floor(n/8))%4;
+ return q('Вычисли '+c+'·10^'+(p+1)+' − 10^'+p+'.',(10*c-1)*10**p,'Приведи к 10^'+p+'. Получится ('+10*c+' − 1)·10^'+p+'. Показатели вычитаются только в частном.')}
+ case 10:{let c=25+n;return q('Сигнал '+c+' мкВ. Сколько это в вольтах?',c/1e6,'Микро — миллионная. Раздели '+c+' на миллион.','В')}
+ case 11:{let a=300+n*10,c=2+n;
+ return n%2?q('Два параллельных канала потребляют '+c+' мА и '+a+' мкА. Какой общий ток показывает прибор в амперах?',(c*1000+a)/1e6,'В микроамперах складываем '+c*1000+' и '+a+'. Делим сумму на миллион.','А'):
+ q('До настройки датчик давал '+a+' мкВ, после — '+c+' мВ. На сколько вольт вырос сигнал?',(c*1000-a)/1e6,'В микровольтах вычти '+a+' из '+c*1000+'. Разность раздели на миллион.','В')}
+ case 12:{let a=3+n%7,c=4+Math.floor(n/7)%6;return q('Вычисли '+a+'·10^−3 + '+c+'·10^−4.',(a*10+c)/1e4,'Одна тысячная содержит десять десятитысячных. Получим ('+10*a+' + '+c+')·10^−4.')}
+ case 13:{let c=(12+n)/10;return q('На схеме '+f(c)+' кОм. Сколько это ом?',c*1000,'Кило — тысяча. Умножь '+f(c)+' на 1000.','Ом')}
+ case 14:{let c=15+n;return q('Амперметр показывает '+c+' мА. Вырази в амперах.',c/1000,'В ампере тысяча миллиампер. Делим на 1000.','А')}
+ }
+}
+for(let t=0;t<15;t++)course.M8.tasks.push(n=>powerExercise(t,n));
+course.M8.goal='выбирать правило для степеней и сравнивать показания в разных единицах';
+
+
+// The journal is the source of truth. No independent counters to merge.
+const feelings5=['Я просто ошибся при вводе','Не понимаю, как это решать','Забыл правило','Понял после объяснения'];
+const routes5=new Map();
+function steps5(id){
+ if(routes5.has(id))return routes5.get(id);
+ const l=course[id],lang=id[0]==='R',phys=id[0]==='P';
+ const order={M1:[1,2,0,3],M2:[2,0,1,3],M6:[3,4,1,2,0],P3:[2,1,0,3],
+ M8:[4,5,6,7,8,9,10,11,12,13,16,14,17,18,15]}[id]||allTypes(id).filter(t=>!make(id,t,0).rubric);
+ const names={
+ M1:['Шаги по шкале','Найти изменение','Скобки и порядок','Баланс запасов'],
+ M2:['Размер доли','Сокращение','Общий знаменатель','Доли на практике'],
+ M3:['Сотые','Обратный перевод','Смешанная запись','Применение'],
+ M6:['Отменить сложение','Отменить умножение','Два действия','Деление и сумма','Скобки'],
+ P3:['Напряжение','Сила тока','Сопротивление и мА','Новые условия'],
+ P1:['Миллиамперы','Обратный перевод','Приставки','Показания прибора'],
+ R1:['Одна основа','Две основы']
+ }[id];
+ const path=order.map((t,i)=>{
+  const last=i===order.length-1,guide=id==='M8'?powerGuide[t===16?9:t>=17?10:t-4]:null;
+  const title=guide?(t===13?'Вычитание':t===16?'Сложение':t===14?'Микровольты':t===17?'Килоомы':t===18?'Миллиамперы':guide[0]):names?.[i]||
+   (lang?['Найти признак в тексте','Применить в другом контексте']:phys?['Связь величин','Изменённые условия','Применение','Практическая задача']:['Основное действие','Обратная задача','Новые условия','Применение'])[i];
+  return {t,title,guide,phase:last?'Применение':i===0||id==='M8'&&i<3?'Основы':i===order.length-2||id==='M8'&&i>=6?'Самостоятельно':'По шагам',
+   need:i===0||lang&&last||id==='M8'&&[5,9,10].includes(t)?2:1}
+ });
+ routes5.set(id,path);return path
+}
+function mistake5(r){
+ const x=r.x,a=first(r);
+ if(r.forgot)return ['skip','Пропуск. Восстанови первое действие и попробуй на других данных.'];
+ if(!a)return null;
+ if(a.ok)return helped(r)||a.assisted?['aid','С помощью. Теперь проверь тот же шаг самостоятельно.']:null;
+ const v=fraction(a.answer),eq=y=>Number.isFinite(v)&&Math.abs(v-y)<1e-10;
+ if(typeof x.a==='number'&&x.a&&eq(-x.a))return ['sign','Мог измениться знак. Отметь направление на шкале и проверь знак до подсчёта.'];
+ if(x.id==='M8'&&x.t===13&&eq(Number(x.q.match(/\d+/)[0])*10))return ['rule','Возможно, ты вычел показатели. В разности сначала вырази оба числа в одних и тех же долях.'];
+ if(x.id==='M2'&&x.t===1){
+  const m=x.q.match(/1\/2 и (\d+)\/(\d+)/);
+  if(m&&eq((1+Number(m[1]))/(2+Number(m[2]))))return ['denominator','Похоже на сложение знаменателей. Раздели обе полоски на одинаковые доли, затем сложи число долей.']
+ }
+ if(x.id==='M1'&&x.t===0&&eq((-x.n-5+3)*4))return ['order','Возможно, сложение сделано до умножения. Сначала скобки, затем произведение, затем сумма.'];
+ if(x.eq&&x.q.includes('('))return ['bracket','Проверь скобки. Внешний множитель относится к каждому слагаемому. Причина пока неясна.'];
+ if(Number.isFinite(v)&&x.a&&v/x.a>0&&[1,2,3,4,5,6].some(i=>Math.abs(Math.abs(Math.log10(v/x.a))-i)<1e-7))
+  return x.unit?['units','Разница в целое число разрядов. Проверь приставку и единицу ответа.']:['decimal','Возможно, запятая сдвинута лишний раз. Оцени, больше или меньше единицы ожидается результат.'];
+ return ['unknown','Причина пока неясна. Сверь условие и ввод, затем проверь первый шаг.']
+}
+// M8.0 tests both the sign of the exponent and the position of the decimal.
+const powerSkills5=[[8,9],[10],[11],[15]];
+const writingTopics501=new Set(['R12','R14','R21','R28','R29','R30','R31','R36','R37']);
+function textChecked501(r){
+ return !!(r.self&&r.answer.trim()&&r.x.rubric?.length&&r.x.rubric.every((_,i)=>r.review?.[i]))
+}
+function skillProfile(id,s=stat(id)){
+ const path=steps5(id).map(z=>({...z,wins:0,help:0,miss:0,skips:0,errors:{},reports:[],lastWin:'',lastMiss:'',gap:null,seen:new Set()}));
+ const byType=new Map(path.map(z=>[z.t,z]));
+ const events=[...s.all,...s.forgot].filter(r=>!r.pending&&!r.unscored&&!r.uncertain&&!disputed(r));
+ let complete='',master='',proof='',recent=null,legacy=false,started=false;
+ const done=()=>path.every(z=>z.wins>=z.need||z.fast);
+ const valid=()=>done()&&path.every(z=>!z.gap);
+ const orderedRows=events.length?orderedEvents(events):[];
+ for(const r of orderedRows){
+  const x=r.x,skills=id==='M8'&&powerSkills5[x.t]||[x.t],z=byType.get(skills[0]),a=r.difficulty||first(r);
+  if(!a||x.sample)continue;
+  if(r.edition!==5)legacy=true;
+  if(!z)continue;
+  const key=identity(x),fresh=!z.seen.has(key)&&!x.repeat;
+  z.seen.add(key);
+  if(r.role5!=='foundation')started=true;
+  const issue=mistake5(r),self=r.feeling5;
+  if(issue){
+   const code=issue[0];z.errors[code]=(z.errors[code]||0)+1;
+   if(code==='skip')z.skips++;else if(code==='aid')z.help++;else z.miss++;
+   z.gap=r;z.lastMiss=a.day;recent=z;master='';proof='';
+   // One scored attempt. The linked step requires a check without another error count.
+   for(const t of skills.slice(1)){const other=byType.get(t);other.gap=r;other.lastMiss=a.day;other.seen.add(key)}
+   if(complete)complete='';
+  }else if(good(r)&&fresh&&!first(r).assisted){
+   if(z.gap&&first(z.gap)&&!first(z.gap).ok&&!confirmedAfter(r,z.gap))continue;
+   z.wins++;z.lastWin=a.day;z.gap=null;
+   for(const t of skills.slice(1)){
+    const other=byType.get(t);
+    if(!other.gap||!first(other.gap)||first(other.gap).ok||confirmedAfter(r,other.gap)){
+     other.gap=null;other.seen.add(key);other.lastWin=a.day
+    }
+   }
+   if(r.role5==='fast'&&db.runs.some(a=>a.id===r.runId&&a.fast5&&a.mode===2&&a.end))z.fast=true;
+   if(valid()){
+    if(!complete)complete=a.day;
+    else if(a.day>complete){master=a.day;proof=r.code}
+   }
+  }
+  if(Number.isInteger(self)&&feelings5[self])z.reports.push({day:r.feelingDay5||a.day,source:'self',value:self,method:r.method5||''});
+  if(r.imports.length)z.tutor=(z.tutor||0)+r.imports.length;
+ }
+ const recognition=done();
+ let writing;
+ if(writingTopics501.has(id)){
+  const t=allTypes(id).find(t=>make(id,t,0).rubric);
+  const days=s.self.filter(r=>r.x.t===t&&!r.pending&&!r.uncertain&&!disputed(r)&&textChecked501(r)).map(r=>r.reviewDay501||r.selfDay||r.created).sort();
+  const checked=days[0];
+  writing={t,title:'Свой текст и самопроверка',write:true,phase:'Применение',done:!!checked,checked};
+  if(!checked)complete='';
+  else if(complete&&checked>complete)complete=checked;
+  if(!complete||master<=complete){master='';proof=''}
+ }
+ let missing=path.find(z=>z.gap||(!z.fast&&z.wins<z.need)),next=missing||(writing&&!writing.done?writing:path.at(-1));
+ let core=recognition&&(!writing||writing.done),legacyMaster=legacy&&s.level===4&&s.transfer&&byCode(s.transfer.code)?.edition!==5;
+ const mastered=!!(master||legacyMaster);
+ const due=complete&&!master?addDay(complete,1):master&&(!s.due||s.due<=master)?addDay(master,db.prefs.intervals[1]||1):s.due;
+ const state=mastered?(due&&due<=day()?'Пора повторить':'Освоена'):next.gap?'Нужно объяснение':core?'Требуется закрепление':!started?'Не начата':path.some(z=>z.wins)?'Отрабатывается':'Изучается';
+ const count=path.filter(z=>z.fast||z.wins>=z.need).length;
+ return {id,path,count,recognition,writing,started,legacy,legacyMaster:!!legacyMaster,mastered,due,core,complete,proof,next,state,
+  reason:next.write?'Распознавание подтверждено. Теперь составь свой текст и сверь его с образцом по каждому пункту.':next.gap?(next.miss+next.skips>1?'Трудность повторилась. ':'')+mistake5(next.gap)[1]:
+   complete?(mastered?'Получилось самостоятельно в разные дни.':'Основные шаги проверены. Для освоения нужен новый пример в другой день.'):
+   next.wins?'Закрепи удачный шаг на другом примере без помощи.':'Следующий шаг ещё не подтверждён самостоятельно.'}
+}
+function select5(id,z,reserved=[],role='learn'){
+ let x=selectVariant(id,[z.t],0,false,reserved,null,role!=='home');
+ if((!x||x.repeat)&&role!=='home'&&!z.write)x=transfer501(id,z.t,reserved,x);
+ if(!x)return null;
+ return {...x,role5:role}
+}
+function prerequisite5(id){
+ return course[id].pre.filter(p=>{
+  const s=stat(p);
+  return !s.recent.slice(-2).some(r=>good(r)&&!first(r).assisted)||s.level===1
+ })
+}
+function foundation5(id){
+ const pre=prerequisite5(id);
+ if(!pre.length)return;
+ const seen=records().filter(r=>r.for5===id&&r.role5==='foundation'&&!r.pending);
+ for(let p of pre){
+  const old=seen.filter(r=>r.x.id===p);
+  if(old.some(good)||old.length>=2)continue;
+  const z=steps5(p).find(z=>z.t===old.at(-1)?.x.t)||steps5(p)[0],x=select5(p,z,[],'foundation');
+  if(x)return {...x,for5:id}
+ }
+}
+function nextExercise5(id,skip=false){
+ const h=skillProfile(id);
+ if(!skip&&!h.started&&!h.core){
+  const x=foundation5(id);if(x)return x
+ }
+ let z=h.next;
+ if(h.complete){
+  const candidates=h.path.filter(t=>!t.gap);
+  candidates.sort((a,b)=>a.lastWin.localeCompare(b.lastWin)||b.miss-a.miss||a.wins-b.wins);
+  for(const t of [z,...candidates]){
+   let x=select5(id,t,[],'review');
+   if(x&&!x.repeat)return x
+  }
+ }
+ return select5(id,z,[],z.gap?'repair':h.complete?'review':'learn')
+}
+function mark5(a,x,c){
+ const r=byCode(c);r.role5=x.role5;r.for5=x.for5||a.topic;r.runId=a.id;
+ return r
+}
+function session(id,skip=false){
+ let active=db.runs.findLast(a=>a.topic===id&&!a.end&&a.kind==='Урок');
+ if(active){db.current=active.id;db.paused='';return active}
+ const x=nextExercise5(id,skip);
+ if(!x)return busyPractice(id);
+ const a=start(id,'Урок',0,[x]);a.path5=true;a.skip5=skip;a.limit5=({10:1,30:4,60:8})[a.minutes];
+ mark5(a,x,a.codes[0]);return a
+}
+function todayLesson(id){return session(id)}
+function more5(a,extra=false){
+ if(a.end||!a.path5||a.i!==a.codes.length-1)return false;
+ const r=current();
+ if(r?.x.rubric||r?.x.pause501&&!extra)return false;
+ if(!r||!r.locked&&!r.done||r.defer)return false;
+ const main=a.codes.filter(c=>byCode(c).role5!=='foundation').length;
+ if(!extra&&main>=a.limit5)return false;
+ const h=skillProfile(a.topic);
+ if(!extra&&h.complete&&r.x.id===a.topic)return false;
+ const x=nextExercise5(a.topic,a.skip5);if(!x)return false;
+ let c=record(x);mark5(a,x,c);a.codes.push(c);a.i++;
+ if(extra)a.limit5=Math.max(a.limit5,main+1);
+ return true
+}
+function fast5(id){
+ const active=db.runs.findLast(a=>a.fast5&&a.topic===id&&!a.end);
+ if(active){db.current=active.id;return active}
+ const h=skillProfile(id),xs=[];
+ if(h.next.write)return session(id,true);
+ const todo=h.path.filter(z=>z.gap||!z.fast&&z.wins<z.need);
+ for(let z of (todo.length?todo:[h.next])){
+  let x=select5(id,z,xs,'fast');if(x)xs.push(x)
+ }
+ if(!xs.length)return busyPractice(id);
+ const a=start(id,'Входная проверка',2,xs);a.fast5=true;
+ xs.forEach((x,i)=>mark5(a,x,a.codes[i]));return a
+}
+function homework5(a){
+ const id=a.topic,waiting=db.runs.findLast(r=>r.kind==='Домашняя работа'&&!r.end&&r.topic===id);
+ if(waiting)return waiting;
+ const h=skillProfile(id),z=h.next;
+ if(!h.started||!h.core&&!z.gap||z.gap&&!z.wins&&z.miss+z.skips+z.help<2)return;
+ const xs=[],targets=z.gap?[z,z]:[h.path.at(-1),...[...h.path].sort((a,b)=>b.miss+b.help-a.miss-a.help).slice(0,2)];
+ for(const t of new Set(targets)){
+  let x=select5(id,t,xs,'home');if(x&&!x.repeat)xs.push(x)
+ }
+ if(z.gap){let x=select5(id,z,xs,'home');if(x&&!x.repeat)xs.push(x)}
+ if(!xs.length)return;
+ const sheet=start(id,'Домашняя работа',2,xs,false);
+ xs.forEach((x,i)=>mark5(sheet,x,sheet.codes[i]));return sheet
+}
+function continue5(){
+ const latest=db.runs.slice().reverse().find(a=>a.path5||a.fast5);
+ if(!latest)return;
+ const h=skillProfile(latest.topic);
+ if(!h.complete&&!h.legacyMaster)return h
+}
+
+
+function guide5(id,z){
+ const l=course[id],b=l.bridge;
+ if(z.guide)return z.guide.slice(1);
+ const lang=id[0]==='R',phys=id[0]==='P';
+ const intro=lang?'Найди в примере слово или связь, от которой зависит выбор.':phys?'Подпиши величины и единицы. Проверь, что ответ выражен в нужной единице.':'На бумаге отдели известные числа от того, что требуется найти.';
+ return [b.steps[0]+' '+intro,l.example,b.steps[1]+' '+(deeper[id]?.[0]||l.trap)]
+}
+function guideHTML5(id,z){
+ const [meaning,steps,simple]=guide5(id,z),l=course[id];
+ return '<div class="explain5"><p>'+math(meaning)+'</p><ol>'+steps.split(' → ').map(k=>'<li>'+math(k)+'</li>').join('')+'</ol>'+
+ detail('Объяснить проще',math(simple))+
+ detail('Где пригодится и что легко перепутать',math(l.why)+'<p>'+math(l.trap)+'</p>')+'</div>'
+}
+function writingStatus501(h){
+ if(!h.writing)return '';
+ return '<p>Распознавание · '+(h.path.every(z=>!z.gap)&&h.recognition?'подтверждено':'в работе')+
+  '<br>Свой текст · '+(h.writing.done?'самопроверка выполнена '+esc(h.writing.checked):'нужны текст и самопроверка')+
+  '</p><small>Качество текста оцениваешь ты. Автоматической проверки текста нет.</small>'
+}
+function historySkills5(h){
+ return detail('Как получился результат',writingStatus501(h)+h.path.map(z=>{
+  let f=z.reports.at(-1),m={simple:'простое объяснение',steps:'пошаговый пример',rule:'правило'};
+  return '<p><b>'+esc(z.title)+'</b><br>Самостоятельно · '+z.wins+(z.lastWin?' · '+z.lastWin:'')+
+   '<br>Ошибки · '+z.miss+' · С помощью · '+z.help+' · Пропуски · '+z.skips+
+   (z.lastMiss?'<br>Последнее затруднение · '+z.lastMiss:'')+
+   (z.gap?'<br>'+esc(mistake5(z.gap)[1]):'')+
+   (f?'<br>Моя отметка · '+f.day+' · '+esc(feelings5[f.value])+(f.method?' · '+esc(m[f.method]):''):'')+
+   (z.tutor?'<br>Отчётов репетитора · '+z.tutor+' (без баллов)':'')+'</p>'
+ }).join('')+(h.due?'<p>Повторение · '+esc(h.due)+'</p>':''))
+}
+function pathCard5(id,locked){
+ let h=skillProfile(id),pre=prerequisite5(id),old=db.runs.some(a=>a.topic===id&&a.edition!==5&&lessonEvidence(a));
+ return card(between('<h2>Путь по теме</h2>',tag(h.count+' из '+h.path.length))+
+ '<progress max="'+h.path.length+'" value="'+h.count+'"></progress><p>'+esc(h.reason)+'</p>'+writingStatus501(h)+
+ (old&&!h.core?call('Результат 4.3 сохранён. Можно быстро проверить недостающие шаги.'):'')+
+ (!locked&&pre.length&&!h.started?'<p>Сначала проверим основу · '+pre.map(p=>esc(title(p))).join(', ')+'. После восстановления вернёмся сюда.</p>'+link('Основы помню · сразу к теме','direct5 '+id):'')+
+ '<div class="route5">'+h.path.map(z=>'<div class="'+(z===h.next&&!h.complete?'here5':'')+'">'+
+ '<span>'+(z.gap?'↻':z.fast||z.wins>=z.need?'✓':'○')+'</span><div>'+esc(z.title)+(z===h.next&&!h.complete?' · сейчас':'')+'</div></div>').join('')+'</div>'+
+ (locked?'':detail('Разобрать шаг · '+esc(h.next.title),guideHTML5(id,h.next))+historySkills5(h)))
+}
+function focusStrip5(v,a,h){
+ if(a)h=v.topics.get(a.topic).h;
+ if(!h)return '';
+ const weak=h.path.filter(z=>z.gap).map(z=>z.title),r=a&&byCode(a.codes[a.i]);
+ return '<section class="focus5">'+between('<strong>'+esc(title(h.id))+'</strong>',tag(h.count+' из '+h.path.length+' шагов'))+
+ '<progress value="'+h.count+'" max="'+h.path.length+'"></progress>'+
+ '<p>'+esc(r?.role5==='foundation'?'Проверяем основу · '+title(r.x.id):weak.length?'Вернёмся к шагу · '+weak.join(', '):h.complete?h.reason:h.next.phase+' · '+h.next.title)+'</p>'+
+ link('Шаги и результаты','topic '+h.id)+'</section>'
+}
+function taskGuide5(a,r){
+ if(!a.path5)return '';
+ const id=r.x.id,h=skillProfile(id),z=h.path.find(z=>z.t===r.x.t);
+ if(h.writing&&r.x.rubric)return call('<b>Применение · свой текст</b><p>Запиши свой вариант. Затем открой образец и отметь только те пункты, которые выполнил. При необходимости исправь текст в поле под образцом.</p>Качество текста оцениваешь ты.');
+ if(!z)return '';
+ const pre=r.role5==='foundation',gap=z.gap&&z.gap.code!==r.code,study=!pre&&['Основы','По шагам'].includes(z.phase)&&!z.wins;
+ const exposedExample=id==='M8'&&([6,7].includes(z.t)&&[1,10,100].includes(r.x.a)||z.t===4&&r.x.a===81);
+ const info=pre&&gap?'Вспомни правило и проверь его на новом примере.':pre?'Перед темой «'+title(a.topic)+'» проверим один вспомогательный шаг.':gap?'Новый пример на тот же принцип. Проверь себя без подсказки.':z.phase==='Применение'?'Выбери способ сам. На бумаге запиши, почему он подходит.':'Попробуй решить самостоятельно. Разбор доступен в любой момент.';
+ return '<section class="focus5">'+between('<b>'+esc(pre?'Проверка основы':r.role5==='review'?'Закрепление':z.phase)+' · '+esc(z.title)+'</b>',tag(a.minutes+' мин'))+
+ (!exposedExample&&(pre&&gap||study&&!gap)?guideHTML5(id,z):'<p>'+esc(info)+'</p>'+row(btn('Разобрать шаг','explain5'),pre?link('Вернуться к основной теме','skipPre5'):'')+
+ (r.explain5?guideHTML5(id,z):''))+'</section>'
+}
+function reflection5(r,history=false){
+ const issue=mistake5(r);
+ if(!issue&&!r.feelingDay5)return '';
+ const f=r.feeling5;
+ if(history)return f===undefined?'':'<p>Моя отметка · '+esc(feelings5[f])+'</p>';
+ return '<div class="reflection5">'+(issue?'<p>'+esc(issue[1])+'</p>':'')+
+ '<small>Моя отметка · не влияет на баллы</small>'+row(...feelings5.map((t,i)=>btn(t,'feeling5 '+r.code+' '+i,i===f?'active':'')))+
+ (f===3?'<p>Что помогло?</p>'+row(...[['simple','Объяснение проще'],['steps','Пример по шагам'],['rule','Правило']].map(([m,t])=>btn(t,'method5 '+r.code+' '+m,m===r.method5?'active':''))):'')+
+ (f===1||f===2||r.forgot||issue&&skillProfile(r.x.id).path.some(z=>z.t===r.x.t&&z.miss>=2)?guideHTML5(r.x.id,steps5(r.x.id).find(z=>z.t===r.x.t)||steps5(r.x.id)[0]):'')+'</div>'
+}
+function advice5(a){
+ const h=skillProfile(a.topic);
+ if(!h.complete)return [a.topic,h.reason+' Следующий шаг · '+h.next.title+'.'];
+ const after=ordered().find(l=>l.pre.includes(a.topic)&&l.pre.every(p=>p===a.topic||skillProfile(p).core)&&!skillProfile(l.id).core);
+ return [after?.id||a.topic,h.reason+(after?' Знания понадобятся в теме «'+after.title+'».':' Можно продолжить практику или выбрать другую тему.')]
+}
+function result5(a){
+ const h=skillProfile(a.topic);
+ return call('<b>'+(a.kind==='Урок'?'Урок завершён':'Проверка завершена')+' · '+(h.mastered?'Освоено':h.core?'Пройден основной материал':'Тема продолжается')+'</b>'+
+ '<p>'+h.count+' из '+h.path.length+' шагов · '+esc(h.state)+'</p>'+writingStatus501(h)+
+ (!h.complete?row(go('Продолжить сейчас · '+esc(h.next.title),'begin '+h.id),link('Сменить тему','go book')):'')+
+ (h.due?'<p>Повторение · '+esc(h.due)+'</p>':'')+historySkills5(h))
+}
+function sheet5(a){
+ const w=db.runs.find(t=>t.id===a.hw);
+ if(!w)return card('<h3>Домашняя работа</h3>Сначала разберись с основой. Пока достаточно продолжить тему.');
+ return card('<h3>Домашняя работа</h3>'+(a.path5?'<p>'+(w.sourceLesson!==a.id?'Лист уже назначен. ':skillProfile(a.topic).next.gap?'Сначала открой разбор. Затем проверь трудный шаг на новых примерах.':'Попробуй применить знания без подсказки.')+'</p>':'')+runLink(w))
+}
 
 // A checked answer and its assessment travel together. Notebook text is independent.
 const resultFields=['answer','locked','done','forgot','self','selfDay','selfAt','defer','points','fractionParts','attempts','revisions','confidence','difficulty','review','processed','unscored','uncertain'];
@@ -2817,7 +3324,7 @@ async function backupsWeb(){
 }
 function cloudBox(){
  let v=webStore;
- box('Журнал и перенос · 4.3',call('<strong id="syncNow"></strong><p id="nPending"></p>')+
+ box('Журнал и перенос · 5.0.1',call('<strong id="syncNow"></strong><p id="nPending"></p>')+
  (waiting4?go('Сохранить и обновить','update4'):'')+storageHelp()+
  (v?.owner?row(go('Сверить сейчас','verify'),v.issue?btn('Сравнить версии','compare'):'',btn('Первый перенос','wizard')):'')+
  row(btn('Скачать JSON','export'),btn('Открыть JSON','pickJson'),btn('Копии','backup'),!v?btn('До перехода на 4.0','pre4')+btn('До исправления ответа','pre41')+btn('До восстановления пропуска','pre42'):'')+
@@ -3126,7 +3633,7 @@ function percent(n,total){
  return total?Math.min(n<total?99:100,Math.round(100*n/total))+'%':'—'
 }
 function topicLine(t){
- return [t.mastered?'Освоено · Закреплено':t.s.status,t.passed?'Пройдено':t.skipped?'Урок без ответа':t.open?'Урок начат':'Урок не пройден',
+ return [t.mastered?'Освоено · Закреплено':t.h.state,t.passed?(t.old&&!t.h.core?'Пройдено ранее · сверить навыки':'Пройдено'):t.skipped?'Урок без ответа':t.open?'Урок начат':'Урок не пройден',
   t.open&&(t.passed||t.skipped)?'Начат новый урок':'',t.review?'Пора повторить':'',t.id].filter(Boolean).join(' · ')
 }
 function topicRow(t){
@@ -3137,6 +3644,7 @@ function topicRow(t){
 function nextFor(v,k){
  const a=[v.active,...v.open].find(a=>a&&a.topic[0]===k);
  if(a)return {id:a.topic,action:'resume '+a.id,label:'Продолжить · '+a.kind};
+ const focus=continue5();if(focus&&focus.id[0]===k)return {id:focus.id,action:'topic '+focus.id,label:'Продолжить · '+focus.next.title};
  const due=v.groups[k].ids.map(id=>v.topics.get(id)).filter(t=>t.review).sort((a,b)=>a.s.due.localeCompare(b.s.due))[0];
  if(due)return {id:due.id,action:'similar '+due.id,label:'Повторить'};
  let id=v.target(k),t=v.topics.get(id);
@@ -3155,8 +3663,8 @@ function subjectPanel(v,k,stats=false){
  btn(esc(next.label)+' · '+esc(title(next.id)),'follow '+k,'link nextTopic')+'</div>'
 }
 function metricGuide(){
- return detail('Как считаются результаты','<p><b>Пройдено.</b> Ты завершил урок и ответил хотя бы на одну задачу его основной темы. Ответ может быть неверным или проверенным по образцу. Одни пропуски, диагностика и повторение урок не заменяют.</p>'+
- '<p><b>Освоено.</b> В паспорте это «Закреплено». Сначала нужны четыре самостоятельных успеха среди пяти разных задач как минимум двух типов. Затем в другой день реши новый пример без помощи. Повтор знакомого примера не подтверждает перенос. После ошибки статус может измениться.</p>'+
+ return detail('Как считаются результаты','<p><b>Пройдено.</b> Проверены основные действия темы на разных примерах. Сохраняем отметки прежних версий. После короткого занятия можно продолжать ту же тему.</p>'+
+ '<p><b>Освоено.</b> После самостоятельного прохождения шагов нужно решить новый пример в другой день без подсказок. Пропуски, самооценки и знакомые примеры не подтверждают освоение. После затруднения нужна новая проверка.</p>'+
  '<p>Обе доли считаются от всех уникальных тем предмета. Урок учитывается один раз. Освоить навык можно и в практике без прохождения урока.</p>'+
  '<p><b>Точность.</b> Для каждой задачи берём первый проверенный ответ, в том числе с помощью. Пропуски без ответа, самооценки, спорные попытки, разобранные образцы и несданные проверки исключены.</p>')
 }
@@ -3199,11 +3707,11 @@ function agendaDay(i){
 }
 function home(){return withTopicStats(homeView)}
 function homeView(){
- const view=courseView(),w=weekView(view),a=w.active,due=dueList(),hw=db.runs.filter(r=>!r.end&&r.kind==='Домашняя работа'),id=a?.topic||w.next.id,today=clock().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}),started=a||view.completed.length||records().some(r=>!r.pending&&(first(r)||r.self||r.difficulty));
+ const view=courseView(),w=weekView(view),a=w.active,focus=continue5(),due=ordered().filter(l=>view.topics.get(l.id).review),hw=db.runs.filter(r=>!r.end&&r.kind==='Домашняя работа'),id=a?.topic||w.next.id,today=clock().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}),started=a||view.completed.length||records().some(r=>!r.pending&&(first(r)||r.self||r.difficulty));
  return between('<div><div class="muted" style="margin-bottom:5px;text-transform:none">'+today[0].toUpperCase()+today.slice(1)+'</div><h1 style="margin:0">Сегодня</h1></div>',seg([10,30,60].map(n=>[n,n+' мин']),db.prefs.minutes,'time'))+
- '<section class="hero">'+scenery()+'<div class="copy"><div class="row kicker">'+ic('target')+(a?a.kind:started?'Дальше · '+dateText(w.next.date)+' · '+db.prefs.minutes+' мин':'Стартовая диагностика')+'</div><h2>'+(started?esc(a?title(byCode(a.codes[a.i]).x.id):title(id)):'С чего начать?')+'</h2><p>'+(a?(a.codes.some(c=>!byCode(c).done)?'Осталось задач — '+a.codes.filter(c=>!byCode(c).done).length+'. Вернись к последнему заданию.':'Все задания просмотрены. Заверши занятие, чтобы увидеть итоги.'):started?((n=>n?'Короткие повторы · '+n+'. ':'')(Math.min(db.prefs.minutes===10?1:3,due.filter(l=>l.id!==id).length))+'Разбор с начала и самостоятельная задача. Научимся '+esc(course[id].goal)+'.'):'Ответь на несколько вопросов, чтобы подобрать темы и составить план на неделю.')+'</p>'+row(go((a?'Продолжить занятие':started?(w.next.date===day()?'Начать занятие':'Начать заранее'):'Узнать свой уровень')+ic('arrow'),a?'resume '+a.id:started?'today '+id:'go diagnostics'),link('Выбрать тему','go book'),!a&&due.length?link('Только повторить','similar '+due[0].id):'')+'</div></section>'+
- '<div class="grid">'+weekCard(w)+card(between('<h2>Предметы</h2>',link('Программа '+ic('right'),'go book'))+Object.keys(subjects).map(k=>subjectPanel(view,k)).join('')+metricGuide())+'</div>'+
- '<div class="split">'+card('<h3>Повторения</h3>'+(due.length?due.slice(0,3).map(l=>item(l.id,l.title,'Повторить с '+stat(l.id).due,'similar '+l.id)).join(''):'<p class="muted">После первых решений здесь появятся задачи на повторение.</p>'))+card('<h3>Домашняя работа</h3>'+(hw.length?runLink(hw[0])+(hw.length>1?detail('Остальные работы · '+(hw.length-1),hw.slice(1).map(runLink).join('')):''):'<p class="muted">Заверши урок, чтобы получить пять задач.</p>'))+'</div>'+pending()+row(link('Диагностика','go diagnostics'),link('Резервная копия','settings'))
+ '<section class="hero">'+scenery()+'<div class="copy"><div class="row kicker">'+ic('target')+(a?a.kind:focus?'Продолжение · '+db.prefs.minutes+' мин':started?'Дальше · '+dateText(w.next.date)+' · '+db.prefs.minutes+' мин':'Стартовая диагностика')+'</div><h2>'+(started?esc(a?title(byCode(a.codes[a.i]).x.id):title(id)):'С чего начать?')+'</h2><p>'+(a?(a.codes.some(c=>!byCode(c).done)?'Осталось задач — '+a.codes.filter(c=>!byCode(c).done).length+'. Вернись к последнему заданию.':'Все задания просмотрены. Заверши занятие, чтобы увидеть итоги.'):focus?esc(focus.next.phase+' · '+focus.next.title+'. '+focus.reason):started?'Разберём по шагам, как '+esc(course[id].goal)+'.':'Ответь на несколько вопросов, чтобы подобрать темы и составить план на неделю.')+'</p>'+row(go((a?'Продолжить занятие':focus?'Продолжить тему':started?(w.next.date===day()?'Начать занятие':'Начать заранее'):'Узнать свой уровень')+ic('arrow'),a?'resume '+a.id:started?'today '+id:'go diagnostics'),link('Выбрать тему','go book'),!a&&due.length?link('Только повторить','similar '+due[0].id):'')+'</div></section>'+
+ focusStrip5(view,a,focus)+'<div class="grid">'+weekCard(w)+card(between('<h2>Предметы</h2>',link('Программа '+ic('right'),'go book'))+Object.keys(subjects).map(k=>subjectPanel(view,k)).join('')+metricGuide())+'</div>'+
+ '<div class="split">'+card('<h3>Повторения</h3>'+(due.length?due.slice(0,3).map(l=>item(l.id,l.title,'Повторить с '+view.topics.get(l.id).h.due,'similar '+l.id)).join(''):'<p class="muted">После первых решений здесь появятся задачи на повторение.</p>'))+card('<h3>Домашняя работа</h3>'+(hw.length?runLink(hw[0])+(hw.length>1?detail('Остальные работы · '+(hw.length-1),hw.slice(1).map(runLink).join('')):''):'<p class="muted">Здесь появится короткая работа на трудный шаг или применение темы.</p>'))+'</div>'+pending()+row(link('Диагностика','go diagnostics'),link('Резервная копия','settings'))
 }
 function plural(n){return n%100>=11&&n%100<=14?'уроков':n%10===1?'урок':n%10>=2&&n%10<=4?'урока':'уроков'}
 
@@ -3216,8 +3724,8 @@ function catalog(){return withTopicStats(()=>catalogView(courseView()))}
 function catalogView(view){return [...stages].map(s=>{let ls=ordered().filter(l=>l.stage===s&&(!filterStage||filterStage===s)&&(query||l.id[0]===sub)&&[l.title,l.example,l.why,l.goal,l.id].join(' ').toLowerCase().includes(query.toLowerCase()));return ls.length?card(between('<h2>Этап '+s+' · '+['Старт','5–6 класс','7–9 класс','10–11 класс','Первый курс'][stages.indexOf(s)]+'</h2>',link('Итоговая работа','final '+s))+ls.map(l=>topicRow(view.topics.get(l.id))).join('')):''}).join('')||'Совпадений нет. Измени запрос.'}
 function lessonPage(){
  let l=course[param],ids=l.pre,uses=list().filter(i=>i.pre.includes(l.id)).map(i=>i.id),links=arr=>arr.map(id=>link(title(id),'topic '+id)).join('')||'Можно решать отдельно.',locked=run()?.mode===2;
- return row(link('← Программа','go book'),tag(l.subject+' · Этап '+l.stage),link(db.prefs.stars.includes(l.id)?'★ В приоритете':'☆ В приоритет','star '+l.id))+heading(l.title)+lessonStatus(l.id)+card('<p>После занятия смогу '+l.goal+'.</p>'+row(go('Перейти к решению '+ic('arrow'),'begin '+l.id),btn('Входная проверка','entry '+l.id),link('Разжуй с самого начала','explain'))+detail('Что пригодится',links(ids))+detail('Где применю',links(uses)))+
- (locked?call('Идёт проверка. Чтобы открыть объяснения, сохрани её и выйди или перейди в тренировку.'+btn('Вернуться','resume '+run().id)):card('<h2>Как это работает</h2><p>'+esc(l.why)+'</p>'+(l.model?btn('Исследовать · '+models[l.model][0],'model '+l.model):'')+'<hr><h3>По шагам</h3>'+l.example.split(' → ').map((s,i)=>'<p>'+tag(i+1)+' '+math(s)+'</p>').join('')+detail('Почему так? Проверь ловушку',esc(l.trap))+row(btn('Начать урок · '+db.prefs.minutes+' мин','begin '+l.id),link('На бумаге','paperbegin '+l.id))))}
+ return row(link('← Программа','go book'),tag(l.subject+' · Этап '+l.stage),link(db.prefs.stars.includes(l.id)?'★ В приоритете':'☆ В приоритет','star '+l.id))+heading(l.title)+lessonStatus(l.id)+pathCard5(l.id,locked)+card('<p>После занятия смогу '+l.goal+'.</p>'+row(go('Перейти к решению '+ic('arrow'),'begin '+l.id),btn('Знаю тему · быстрая проверка','entry '+l.id),link('Разжуй с самого начала','explain'))+detail('Что пригодится',links(ids))+detail('Где применю',links(uses)))+
+ (locked?call('Идёт проверка. Чтобы открыть объяснения, сохрани её и выйди или перейди в тренировку.'+btn('Вернуться','resume '+run().id)):card('<h2>Как это работает</h2><p>'+esc(l.why)+'</p>'+(l.model?btn('Исследовать · '+models[l.model][0],'model '+l.model):'')+'<hr><h3>По шагам</h3>'+l.example.split(' → ').map((s,i)=>'<p>'+tag(i+1)+' '+math(s)+'</p>').join('')+detail('Почему так? Проверь ловушку',esc(l.trap))+row(btn('Начать урок · '+db.prefs.minutes+' мин','begin '+l.id),link('На бумаге','paperbegin '+l.id),link('Фиксированный набор 4.3','batch '+l.id))))}
 function pen(){return heading('Практика')+'<div class="split">'+card('<h2>Тренировка навыка</h2><label>Тема<select id="skill">'+topics(param||nextTopic())+'</select></label><label>Задач<select id="size">'+options([1,3,5,8,10].map(n=>[n,n]),5)+'</select></label><label>Режим<select id="mode">'+options(modes.map((s,i)=>[i,s]),1)+'</select></label><label><input id="onpaper" type="checkbox"> Решаю на бумаге</label>'+row(go('Начать','practice'),btn('Смешанная за неделю','weekly')))+card('<h2>Домашняя работа</h2>'+(db.runs.filter(a=>a.kind==='Домашняя работа').reverse().map(runLink).join('')||'Пройди любой урок для первого задания.')+pending())+'</div>'+card('<h2>Лаборатория</h2>'+row(...Object.keys(models).map(k=>btn(models[k][0],'model '+k))))+detail('История занятий',db.runs.filter(a=>a.end).reverse().map(runLink).join('')||'Пока пусто')}
 
 
@@ -3251,7 +3759,8 @@ function task(){
    card('<h3>Начнём с понятного примера</h3><p>'+math(b.steps[0])+'</p><p>'+math(b.steps[1])+'</p><hr><h3>'+esc(b.question)+'</h3>'+detail('Проверить себя',math(b.correct)+'. '+math(b.check))+'<p>Осталось задач по плану · '+(a.codes.length-a.i)+'</p>'+row(go('Решить самостоятельно','readIntro'),link('Подробнее','intro '+l.id)))
  }
  if(a.daily)mode=a.i<a.introAt?'Короткий повтор':a.i===a.introAt?'Основной шаг':'Практика';
- let question=tag(l.subject)+' <small>'+r.code+'</small><p class="question">'+math(x.q)+'</p>'+diagram(x,r)+(x.sample?call('Уже разбирали. Это разминка без зачёта переноса.'):x.repeat?call('Это повторение. Такое условие уже встречалось в твоих заданиях.'):'')+(a.topic==='M6'&&x.id==='P3'?call('U — напряжение, I — заряд за секунду, R — сопротивление. Сравни запись с уравнением U = I·x.'):'')+(x.id==='M1'?'<p class="muted">Устный счёт без калькулятора</p>':'')+(x.eps?'<p>Допуск ±'+f(x.eps)+'</p>':'')+row(link('Прочитать крупно','large'),link(a.paper?'На экране':'Решаю на бумаге','paper'),link('Печать','print'))+
+ if(a.path5){mode=r.role5==='foundation'?'Основа':a.kind;next=r.role5==='foundation'?'К следующему шагу':a.codes.filter(c=>byCode(c).role5!=='foundation').length<a.limit5&&!r.x.rubric&&!r.x.pause501&&!skillProfile(a.topic).complete?'Дальше':'Завершить занятие'}
+ let question=tag(l.subject)+' <small>'+r.code+'</small><p class="question">'+math(x.q)+'</p>'+diagram(x,r)+reserveNotice501(r)+(x.sample?call('Уже разбирали. Это разминка без зачёта переноса.'):x.repeat?call('Это повторение. Такое условие уже встречалось в твоих заданиях.'):'')+(a.topic==='M6'&&x.id==='P3'?call('U — напряжение, I — заряд за секунду, R — сопротивление. Сравни запись с уравнением U = I·x.'):'')+(x.id==='M1'?'<p class="muted">Устный счёт без калькулятора</p>':'')+(x.eps?'<p>Допуск ±'+f(x.eps)+'</p>':'')+row(link('Прочитать крупно','large'),link(a.paper?'На экране':'Решаю на бумаге','paper'),link('Печать','print'))+
  (a.paper?call(x.id[0]==='P'?'Дано → В СИ → Что найти → Зависимость → Подстановка → Ответ с единицей → Правдоподобно ли?':x.id[0]==='R'?'Перепиши всё предложение. Объясни выбор.':'Запиши номер, каждый переход и обратную проверку.'):'')+
  '<div class="support">'+(locked?'<p class="muted">'+(strict?'Разбор откроется после сдачи.':'Помощь после первой попытки и оценки уверенности.')+'</p>'+link('Перейти в тренировку','training'):row(btn('Подсказка '+r.hint+'/2','hint'),btn('Решение','solution'),l.model?link('Модель','model '+l.model):'',x.id==='M1'||x.id[0]==='R'?'':link('Калькулятор','calc'))+
  (r.hint?call(hintsFor(x).slice(0,r.hint).map(s=>'<p>'+math(s)+'</p>').join('')):'')+(r.seen&&!r.forgot&&!feedback?call(solution(x)):'')+row(link('Разобрать с репетитором','tutor'),link('Вставить отчёт','import '+r.code))+(r.live?btn('Продолжить после обрыва','tutor'):''))+'</div>';
@@ -3267,14 +3776,15 @@ function task(){
  let lastAnswer=r.attempts.at(-1),correct=!!lastAnswer?.ok;
  let feedbackHTML=r.forgot&&!strict?call('<h3>Не помню · без зачёта</h3>'+(r.uncertain?'<p>Старая запись неоднозначна. Реши новый пример.</p>':lastAnswer&&!r.unscored?'<p>Предыдущая попытка · '+esc(lastAnswer.answer)+' — ошибка.</p>':'')+solution(x)):feedback?call('<h3 class="'+(correct?'ok':'bad')+'">'+(correct?resultText(r):x.iv&&x.t&&!r.points?.includes(x.iv.target)?'Проверь выбранную точку':'Проверь переход')+'</h3>'+(correct?selectedSlope+solution(x)+(x.reason?call('Сверь объяснение с правилом. Автоматически проверен только выбор.'):''):'<p>'+esc(specific)+'</p>'+(r.attempts.length>1?call(math(hintsFor(x)[1]))+(l.model?btn('Попробуй на модели','model '+l.model):''):'')+(canRetry(a,r)?btn('Ещё попытка','retry'):''))):r.self&&!strict?call(selfReview(r)):'';
  let answer=(a.paper||r.detailed?notebook:link('Открыть тетрадь · подробное решение','notebook'))+input+(x.reason?'<label>Почему? Сверишь объяснение сам<textarea id="reasoning" '+(graded?'readonly':'')+'>'+esc(r.reasoning)+'</textarea></label>':'')+'<div id="msg" class="bad" role="alert"></div>'+
- (graded?'':row(...checks.map((s,i)=>btn(s,'confidence '+i,r.confidence===s?'active':''))))+feedbackHTML+
- '<hr>'+row(graded?go(next,'next '+r.code):go(strict?'Записать ответ':x.rubric?'Сверить с образцом':'Проверить','submit '+r.code),!graded?link('Не помню','forgot '+r.code):'',!graded?link('Отложить','defer '+r.code):'',feedback?link('Решить похожую','append '+r.code):'')+
- (!strict?alternativeHTML(r):'')+(first(r)&&!strict?row(link('Моя заметка','note '+r.code),link('Нужна перепроверка','dispute '+r.code)):'');
- return between(tag(mode+' · '+(a.i+1)+' из '+a.codes.length),link('Сохранить и выйти','exit'))+'<progress max="'+a.codes.length+'" value="'+a.i+'"></progress>'+heading(l.title)+(a.warmup?link('Разминка и весы · план на 30 минут','warmup'):'')+'<div class="split workspace">'+card(question)+card(answer)+'</div>'+detail('Все задания занятия',row(...a.codes.map((c,i)=>btn((i+1)+(byCode(c).forgot?' · пропуск':byCode(c).done?' •':''),'jump '+i,a.i===i?'active':''))))+(strict?link('Сдать работу сейчас','finish'):'')
+ (graded?'':row(...checks.map((s,i)=>btn(s,'confidence '+i,r.confidence===s?'active':''))))+feedbackHTML+(!strict&&graded?reflection5(r):'')+
+ '<hr>'+row(graded?go(next,'next '+r.code):go(strict?'Записать ответ':x.rubric?'Сверить с образцом':'Проверить','submit '+r.code),!graded?link('Не помню','forgot '+r.code):'',!graded?link('Отложить','defer '+r.code):'',feedback&&!a.path5?link('Решить похожую','append '+r.code):'')+
+ (a.path5&&graded?row(btn('Ещё один пример','more5 '+r.code),link('Завершить занятие сейчас','finish')):'')+(!strict?alternativeHTML(r):'')+(first(r)&&!strict?row(link('Моя заметка','note '+r.code),link('Нужна перепроверка','dispute '+r.code)):'');
+ return between(tag(mode+' · '+(a.i+1)+' из '+a.codes.length),link('Сохранить и выйти','exit'))+'<progress max="'+a.codes.length+'" value="'+a.i+'"></progress>'+heading(l.title)+taskGuide5(a,r)+(a.warmup?link('Разминка и весы · план на 30 минут','warmup'):'')+'<div class="split workspace">'+card(question)+card(answer)+'</div>'+detail('Все задания занятия',row(...a.codes.map((c,i)=>btn((i+1)+(byCode(c).forgot?' · пропуск':byCode(c).done?' •':''),'jump '+i,a.i===i?'active':''))))+(strict?link('Сдать работу сейчас','finish'):'')
 }
 function nextQuestion(a,r){
  if(!r.processed&&!r.defer){refine(a,r);r.processed=true}
  if(a.i+1<a.codes.length)a.i++;
+ else if(more5(a)){}
  else if(a.codes.some(c=>!byCode(c).done&&!byCode(c).locked&&!byCode(c).forgot)){box('Есть отложенные задачи',row(go('Вернуться к ним','backlog'),btn('Завершить без них','finish')));save();return}
  else{complete(a);return}
  save();show('task')
@@ -3287,13 +3797,13 @@ function selfReview(r){
 function summary(){
  let a=db.runs.find(a=>a.id===param),rs=a.codes.map(byCode),[id,reason]=recommend(a),ok=rs.filter(good),skip=rs.filter(r=>!scoredFirst(r)&&!r.self);
  let outcome=stat(a.topic);
- return heading('Итоги · '+a.kind,link('К плану на неделю','go home'))+(a.kind==='Урок'?call(lessonEvidence(a)?'Урок выполнен · тема пройдена. '+(outcome.level===4?'Навык освоен.':'Для освоения нужна самостоятельная практика.'):'Урок завершён без ответа по основной теме. Вернись к ней, чтобы пройти урок.'):'')+(outcome.due?card('<b>'+title(a.topic)+' · '+outcome.status+'</b><p>Следующее повторение — '+dateText(outcome.due)+'.</p>'+(outcome.level===3?'Для закрепления реши новый пример самостоятельно в другой день. Знакомый пример засчитывается как тренировка.':outcome.transfer?'Перенос подтверждён · '+outcome.transfer.code+' · '+outcome.transfer.day:'')+(rs.some(r=>r.x.repeat)?'<p>Знакомые условия не подтверждают новый перенос.</p>':'')):'')+card('<h3>Что уже получается</h3>'+(ok.length?ok.map(r=>title(r.x.id)+' · '+r.code).join(', '):'Пока нет самостоятельных верных ответов.')+'<hr><h3>С чего начать</h3><p>'+esc(reason)+'</p>'+row(go('Открыть урок · '+title(id),'topic '+id),link('Практика','go pen'))+'<hr><h3>Что ещё не проверяли</h3><p>'+esc(skip.map(r=>title(r.x.id)).join(', ')||'Все вопросы блока рассмотрены.')+' Остальные навыки смотри в паспорте.</p>'+link('Паспорт знаний','go passport'))+
+ return heading('Итоги · '+a.kind,link('К плану на неделю','go home'))+(a.path5||a.fast5||a.kind==='Урок'?result5(a):outcome.due?call('Следующее повторение · '+esc(skillProfile(a.topic).due)):'')+card('<h3>Что уже получается</h3>'+(ok.length?ok.map(r=>title(r.x.id)+' · '+r.code).join(', '):'Пока нет самостоятельных верных ответов.')+'<hr><h3>С чего начать</h3><p>'+esc(reason)+'</p>'+row(go('Открыть урок · '+title(id),'topic '+id),link('Практика','go pen'))+'<hr><h3>Что ещё не проверяли</h3><p>'+esc(skip.map(r=>title(r.x.id)).join(', ')||'Все вопросы блока рассмотрены.')+' Остальные навыки смотри в паспорте.</p>'+link('Паспорт знаний','go passport'))+
  (a.kind==='Итоговая работа'||rs.some(r=>r.self)?card('<h3>Самооценка</h3>'+rs.filter(r=>r.self).map(r=>'<p class="pre">'+esc(r.answer)+'</p>'+selfReview(r)).join('')):'')+
  (a.topic==='M6'&&a.kind==='Урок'?card('<label>Я могу делить обе части на одно и то же число, если…<textarea id="reflect">'+esc(a.reflect)+'</textarea></label>'+detail('Сверить','Если это число не ноль.')):'')+
  (rs.some(r=>r.difficulty)?card('<h3>Один простой шаг</h3><p>«Не помню» отмечено отдельно. Начни с короткого вопроса по теме «'+esc(title(id))+'».</p>'+btn('Пройти с самого начала','intro '+id)):'')+
  (a.base?card('<h2>Ближайшие 7 дней</h2>'+planHTML()):'')+
  card(between('<h2>Разбор по задачам</h2>',link('Лист самопроверки','keysheet'))+rs.map(r=>detail(resultText(r)+' · '+r.code+' · '+title(r.x.id),historyHTML(r))).join(''))+
- (a.kind==='Урок'?card('<h2>Домашняя работа</h2>'+(db.runs.find(t=>t.id===a.hw)?.shared?'<p>Продолжи уже назначенный лист. Остальные примеры оставлены для следующих занятий.</p>':'')+runLink(db.runs.find(t=>t.id===a.hw)||db.runs.filter(t=>t.kind==='Домашняя работа'&&t.topic===a.topic).at(-1))):'')
+ (a.kind==='Урок'?sheet5(a):'')
 }
 function printRun(a,keys){
  for(let c of a.codes){let r=byCode(c);r.shown??=day();if(keys)r.reviewed??=day()}save();
@@ -3336,7 +3846,7 @@ function studyAction(k,v,w){
  switch(k){
  case 'today':todayLesson(v);break;
  case 'readIntro':a.readIntro=true;break;
- case 'begin':case 'paperbegin':{let lessonRun=session(v);lessonRun.paper=k==='paperbegin';if(v==='M6'&&lessonRun.minutes===30&&lessonRun.codes.length===6){lessonRun.warmup=true;save();show('task');return warmup()}break}
+ case 'begin':case 'direct5':case 'batch':case 'paperbegin':{let lessonRun=k==='batch'?fixedSession(v):session(v,k==='direct5');lessonRun.paper=k==='paperbegin';if(v==='M6'&&lessonRun.minutes===30&&lessonRun.codes.length===6){lessonRun.warmup=true;save();show('task');return warmup()}break}
  case 'intro':if(restricted())return action('ref');return bridge(v);
  case 'warmup':return warmup();
  case 'warmstart':a.warmup=false;save();closeBox();return;
@@ -3344,7 +3854,12 @@ function studyAction(k,v,w){
  case 'warmanswer':$('warmResult').innerHTML=call('<b>5 мин · Проверка</b><p>Равновесие сохранится. 3x + 6 = 21 → 3x = 15 → x = 5. Подставь 5 в первую строку.</p>');return;
  case 'warmmodel':db.models.balance={v:[3,6,21,0,1],m:1,predict:'',explain:'',words:[]};save();return show('lab','balance');
  case 'practice':drill($('skill').value,+$('size').value,'Практика',+$('mode').value).paper=$('onpaper').checked;break;
- case 'entry':drill(v,4,'Входная проверка',2);break;
+ case 'entry':fast5(v);break;
+ case 'feeling5':if(!r||v!==r.code||!feelings5[w])return;r.feeling5=Number(w);r.feelingDay5=day();delete r.method5;save();return render();
+ case 'method5':if(!r||v!==r.code||!['steps','simple','rule'].includes(w))return;r.method5=w;save();return render();
+ case 'explain5':if(!a.path5)return;r.localHelp=true;r.explain5=true;break;
+ case 'skipPre5':if(r.role5!=='foundation')return;a.skip5=true;if(!r.done&&!r.locked){r.done=true;r.omit5=true}return nextQuestion(a,r);
+ case 'more5':if(r.code!==v)return;if(!more5(a,true))return toast('Сначала заверши открытое задание этого шага.');break;
  case 'weekly':return box('Смешанная работа','<p>Использую пройденные темы, начиная с последних семи дней. Если ещё нет ответов, дам вводные задачи трёх предметов. Подсказки откроются после сдачи.</p>'+row(...[6,7,8,9,10].map(n=>btn(n+' задач','mixed '+n))));
  case 'mixed':{let ids=[...new Set(records().filter(t=>!t.pending&&(scoredFirst(t)||t.self)&&t.x.t!==99).sort((a,b)=>(first(b)?.at||Date.parse(b.created))-(first(a)?.at||Date.parse(a.created))).map(t=>t.x.id))];if(!ids.length)ids=['M1','P1','R1'];drill(ids[0],+v,'Смешанная работа',2,true,ids.slice(0,+v)).paper=$('onpaper').checked;break}
  case 'diagnose':diagnose(v);break;
@@ -3411,7 +3926,7 @@ function historyHTML(r){
  if(r.pending)return 'Разбор после сдачи.';
  let x=r.x,correction=correctionFor(r);
  return (r.forgot?call(esc(resultText(r))+(r.unscored?' · другая попытка без зачёта':'')):'')+'<span data-reviewed="'+r.code+'"></span>'+(correction?call('Исправлено на другом примере · '+correction.code+' · '+first(correction).day):first(r)&&!first(r).ok&&!r.unscored&&attempts(x.id).some(t=>good(t)&&operation(t.x)===operation(x)&&!confirmedAfter(t,r))?call('Есть верный ответ, но он мог быть получен раньше ошибки. Реши новый похожий пример самостоятельно, чтобы подтвердить исправление.'):'')+'<p>'+math(x.q)+' '+esc(x.unit)+'</p>'+diagram(x)+r.attempts.map((a,i)=>'<p>'+a.day+' · '+(i+1)+') '+esc(a.answer)+(a.points&&x.iv?' · '+a.points.map(i=>ivLabels(x)[i-1]).join(', '):'')+' · '+(a.ok?'Верно':'Ошибка')+' '+esc(a.confidence)+' · '+(attemptHelp(a)?'с помощью':'самостоятельно')+(a.legacy?' (старая запись)':'')+'</p>').join('')+'<p class="muted">Подсказки — '+r.hint+' · Решение — '+(r.seen?'открывал':'не открывал')+' · Помощь — '+esc(r.help||'без отметки')+'</p>'+
- alternativeHTML(r)+(r.self?'<p>'+esc(r.answer)+'</p><p>'+esc(r.correction)+'</p>':'')+(r.reasoning?'<p>Моё объяснение · '+esc(r.reasoning)+'</p>':'')+(r.draft?'<p class="pre">'+esc(r.draft)+'</p>':'')+solution(x)+notesHTML(r)+row(btn('Решить похожую','related '+r.code),link('Заметка','note '+r.code),link('Помощь','manual '+r.code),scoredFirst(r)?link('Исправить отметку первой попытки','correctHelp '+r.code):'',r.revisions?.length?link('Отменить исправление','undoHelp '+r.code):'',link('Вставить отчёт','import '+r.code),r.imports.length?link('Отменить импорт','undo '+r.code):'')
+ reflection5(r,true)+alternativeHTML(r)+(r.self?'<p>'+esc(r.answer)+'</p><p>'+esc(r.correction)+'</p>':'')+(r.reasoning?'<p>Моё объяснение · '+esc(r.reasoning)+'</p>':'')+(r.draft?'<p class="pre">'+esc(r.draft)+'</p>':'')+solution(x)+notesHTML(r)+row(btn('Решить похожую','related '+r.code),link('Заметка','note '+r.code),link('Помощь','manual '+r.code),scoredFirst(r)?link('Исправить отметку первой попытки','correctHelp '+r.code):'',r.revisions?.length?link('Отменить исправление','undoHelp '+r.code):'',link('Вставить отчёт','import '+r.code),r.imports.length?link('Отменить импорт','undo '+r.code):'')
 }
 function notesHTML(r){return r.notes.map(n=>call('<small>'+esc(n.source)+' · '+esc(n.day)+'</small><p>'+esc(n.text)+'</p>'+row(link('Изменить','edit '+r.code+' '+esc(n.id)),link('Удалить','delete '+r.code+' '+esc(n.id))))).join('')}
 function err(){
@@ -3428,8 +3943,8 @@ function skillText(l){
 function skills(){
  return ordered().filter(l=>(!skillSub||skillSub===l.id[0])&&(!query||l.title.toLowerCase().includes(query.toLowerCase()))).map(l=>{
  let s=stat(l.id),unseen=l.tasks.map((t,i)=>!s.types.has(i)?i+1:0).filter(Boolean),rs=records().filter(r=>r.x.id===l.id);
- if(!allSkills&&!rs.some(r=>!r.pending&&(first(r)||r.notes.length||r.self||r.difficulty))||statusFilter&&s.status!==statusFilter||dueFilter&&(!s.due||s.due>day()))return '';
- return card('<small>'+l.subject+'</small><h3>'+esc(l.title)+'</h3>'+tag(s.status)+(s.self.length?' · Самооценок '+s.self.length:'')+(s.forgot.length?' · Затруднений '+s.forgot.length:'')+'<p class="pre">'+esc(skillText(l).split('\n').slice(1).join('\n'))+'</p>'+
+ if(!allSkills&&!rs.some(r=>!r.pending&&(first(r)||r.notes.length||r.self||r.difficulty))||statusFilter&&skillProfile(l.id,s).state!==statusFilter||dueFilter&&(!skillProfile(l.id,s).due||skillProfile(l.id,s).due>day()))return '';
+ return card('<small>'+l.subject+'</small><h3>'+esc(l.title)+'</h3>'+tag(skillProfile(l.id,s).state)+historySkills5(skillProfile(l.id,s))+(s.self.length?' · Самооценок '+s.self.length:'')+(s.forgot.length?' · Затруднений '+s.forgot.length:'')+'<p class="pre">'+esc(skillText(l).split('\n').slice(1).join('\n'))+'</p>'+
  (unseen.length?'<p>Ещё не проверяли типы задач '+unseen.join(', ')+'.</p>':'')+
  [...new Set(s.wrong.map(r=>r.x.t))].filter(t=>s.wrong.filter(r=>r.x.t===t).length>1).slice(-2).map(t=>'<p>Повторялась трудность в задачах типа '+(t+1)+'. Проверь этот шаг. '+esc(hintsFor(s.wrong.filter(r=>r.x.t===t).at(-1).x)[0])+'</p>'+s.wrong.filter(r=>r.x.t===t).slice(-2).map(r=>link(r.code,'history '+r.code)).join('')).join('')+row(btn(s.level?'Проверить на новом примере':'Открыть тему',s.level?'similar '+l.id+(unseen.length?' '+(unseen[0]-1):''):'topic '+l.id))+
  detail('На чём основан статус',[...s.all,...s.self,...s.forgot].slice(-5).map(r=>link(r.code+' · '+resultText(r),'history '+r.code)).join('')||'Нет проверок')+
@@ -3439,7 +3954,7 @@ function skills(){
 function passport(){return heading('Паспорт знаний')+(run()?card(between('<h3>'+title(current().x.id)+' · '+current().code+'</h3>',go('Продолжить','resume '+run().id))):'')+
  row(btn('Скачать Markdown','md'),btn('Печать','printPage'),btn('JSON','export'))+
  row(seg([[0,'Коротко'],[1,'Все навыки']],+allSkills,'all'),...['',...Object.keys(subjects)].map(k=>btn(subjects[k]||'Все предметы','skillSub '+k,skillSub===k?'active':'')))+
- '<div class="split"><input id="search" type="search" aria-label="Поиск навыка" placeholder="Поиск навыка" value="'+esc(query)+'"><select aria-label="Статус" id="statusFilter">'+options([['','Все статусы'],...[...states,'Самооценка'].map(s=>[s,s])],statusFilter)+'</select></div><label><input type="checkbox" id="dueFilter" '+(dueFilter?'checked':'')+'> Пора повторить</label><div class="stack" id="skills">'+skills()+'</div>'}
+ '<div class="split"><input id="search" type="search" aria-label="Поиск навыка" placeholder="Поиск навыка" value="'+esc(query)+'"><select aria-label="Статус" id="statusFilter">'+options([['','Все статусы'],...['Не начата','Изучается','Нужно объяснение','Отрабатывается','Требуется закрепление','Освоена','Пора повторить'].map(s=>[s,s])],statusFilter)+'</select></div><label><input type="checkbox" id="dueFilter" '+(dueFilter?'checked':'')+'> Пора повторить</label><div class="stack" id="skills">'+skills()+'</div>'}
 function weekly(){
  let rows=attempts().filter(r=>first(r).day>=day(-6));return 'Опора · '+day(-6)+' — '+day()+'\nСамостоятельно верно '+rows.filter(good).length+' из '+rows.filter(r=>!helped(r)).length+' · с помощью '+rows.filter(helped).length+'\nРазобрать\n'+rows.filter(r=>!first(r).ok).slice(-3).map(r=>r.x.q+' Мой ответ '+first(r).answer).join('\n')+'\nПлан\n'+weekView().days.filter(d=>d.id).map(d=>d.date+' '+title(d.id)).join('\n')
 }
@@ -3593,7 +4108,11 @@ document.addEventListener('pointerup',e=>{if(e.isPrimary&&e.button===0&&e.target
 document.addEventListener('click',e=>{let b=e.target.closest('button[data-a]');if(!b||b.disabled)return;let a=b.dataset.a;if(e.detail>1&&/^(submit|next|forgot|defer|commit|begin|diagnose)/.test(a))return;action(...a.split(' '))});
 document.addEventListener('input',e=>{
  let {id,value,checked}=e.target;if(!db)return;let r=current(),m=db.models[param];
- if(e.target.dataset.review){let t=byCode(e.target.dataset.review);(t.review??=[])[+e.target.dataset.index]=checked;save();return}
+ if(e.target.dataset.review){let t=byCode(e.target.dataset.review);(t.review??=[])[+e.target.dataset.index]=checked;
+  if(writingTopics501.has(t.x.id)){
+   if(textChecked501(t))t.reviewDay501??=day();else delete t.reviewDay501
+  }
+  save();if(page==='summary'&&writingTopics501.has(t.x.id))render();return}
  if(e.target.dataset.correction){byCode(e.target.dataset.correction).correction=value;save();return}
  if(id==='search'){query=value;let el=$(page==='book'?'catalog':'skills');el.innerHTML=page==='book'?catalog():skills();return}
  if(id==='preview'){preview=value;return}

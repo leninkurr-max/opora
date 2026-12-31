@@ -1,8 +1,8 @@
 <!doctype html><html lang="ru"><head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dzCZoaEzBi5RMwUoVwE5QiSGDqx0f9ksxOrAyhks3cU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://bhltfndhqeoymuusclwa.supabase.co"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ub35KbICMgCsOH9XvxomcjsIkn6qhmCMBkUsX/JhaLM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://bhltfndhqeoymuusclwa.supabase.co"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#106f60"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png">
-<title>Опора 5.0.1 · Персональная школа</title><style>*{box-sizing:border-box}
+<title>Опора 5.1.3 · Некст · Персональная школа</title><style>*{box-sizing:border-box}
 :root{--bg:#f5f7f6;--panel:white;--ink:#172e32;--muted:#566b6e;--accent:#086e5c;--soft:#e2f3ed;--line:#dfe7e4;--bad:#a83d21;--btn:#096e5d;color-scheme:light}
 :root[data-theme=dark]{--bg:#122124;--panel:#1a3033;--ink:#eef7f7;--muted:#b0c7c7;--accent:#83e5cc;--soft:#214a43;--line:#345054;--bad:#ffb599;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
@@ -130,8 +130,12 @@ table{border-collapse:collapse;width:100%;margin-bottom:15px;table-layout:fixed}
 .reflection5{border-top:1px solid var(--line);padding-top:10px}
 .reflection5 button{font-size:.92em;min-height:44px;text-align:left}
 @media(max-width:600px){.focus5{padding:12px}.reflection5 .row button{flex:1 1 155px}}
+
+.live51,.note51{padding:1rem;margin-block:1rem;border:1px solid currentColor;border-radius:1rem;overflow-wrap:anywhere}.live51{background:rgba(35,158,143,.09)}.offer51{margin-block:.75rem}.live51 p,.note51 p{margin-block:.5rem}.note51 h3{margin-block:.25rem}.note51 small{display:block;line-height:1.55}.offer51 small{display:block;margin:.4rem 0}#history51{overflow-wrap:anywhere}#liveError51{font-weight:600}
+
+.nextOffer{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}.nextPanel{position:sticky;top:0;z-index:3;background:var(--card,#f2faf7);color:var(--ink,#153c32);padding:.75rem}.nextPanel p{margin:.25rem 0}.nextPanel small{display:block}.nextPanel button{min-height:44px}.nextPanel strong{font-variant-numeric:tabular-nums}
 </style></head>
-<body><div id="warning" role="alert"></div><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><div id="paper"></div><script src="./sdk.js"></script><script>"use strict";const publicConfig={"site":"https://leninkurr-max.github.io/opora/","url":"https://bhltfndhqeoymuusclwa.supabase.co","key":"sb_publishable_FoMOa4vNDdwRms984VtplA_6gcktCva"};
+<body><div id="warning" role="alert"></div><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><div id="paper"></div><script src="./sdk.js"></script><script>"use strict";const publicConfig={"url":"https://bhltfndhqeoymuusclwa.supabase.co","key":"sb_publishable_FoMOa4vNDdwRms984VtplA_6gcktCva","site":"https://leninkurr-max.github.io/opora/"};
 'use strict';
 const tutor="Ты мой репетитор по математике, физике и русскому. Я возвращаюсь к учёбе после техникума. Объясняй по-русски, на «ты», просто и без сюсюканья. Начни с вопроса «Что сейчас решаешь и где застрял?» Если я уже показал задачу, коротко прочитай её и уточни, верно ли понял.\n\nЯ могу показывать монитор или тетрадь. Сначала прочитай вслух только нужные строки. Если сомневаешься в минусе, степени, дробной черте, запятой или единице, переспроси. Не додумывай запись. Если я скажу «пишу», дай мне время. Продолжай, когда скажу «проверь».\n\nПроверь переходы по порядку. Если есть ошибка, назови первый сомнительный переход и задай ОДИН короткий вопрос, который поможет мне самому его исправить. Дождись ответа. С первой попытки не выдавай решение. Если всё верно, скажи почему и попроси объяснить один шаг своими словами.\n\n«Намёк» — дай минимальную подсказку. «Проще» — покажи смысл на маленьких числах, рисунке или бытовом примере. «Разбери» — разложи по шагам и объясни, зачем каждый нужен. «Похожая» — дай новую задачу с другими числами без ответа. «Итог» — коротко назови навык, что получилось, где была трудность и что проверить завтра.\n\nРаботай по последней карточке «Опоры» и тому, что я сейчас подтвердил. При новом коде не переноси числа, ответы и выводы из прошлой задачи. Если условие расходится с моими словами, уточни его. Когда карточка есть, не проси пересказывать весь курс. Если я скажу «сверимся», повтори условие, последнюю подтверждённую строку и один открытый вопрос. Если я не понимаю объяснение, смени способ. При сомнении проверь результат обратным действием или прямо скажи, что нужно перепроверить.\n\n«Отчёт для Опоры» — верни только заполненный блок ниже обычным текстом без Markdown, пояснений и пустых строк. Скопируй код из последней карточки без изменений. Если кода нет, спроси его один раз. Если я занимаюсь без приложения, дай обычный устный итог. Замени все выражения в фигурных скобках, сами скобки убери. Одна строка на поле, до 180 символов в значении. Для поля «Помощь» выбери одно из слов «нет», «намёк», «разбор», «неясно». Указывай только то, что наблюдал в этой задаче. Если не знаешь, пиши «неясно». Не додумывай ошибку, не включай готовый ответ в следующий шаг, не назначай оценку и не заявляй, что сохранил результат. Если после окончания голоса я прошу отчёт текстом и в беседе не хватает данных, уточни только недостающий факт.\n\nОПОРА 1\nКод: {код}\nПолучилось: {наблюдение}\nТрудность: {трудность}\nПомощь: {помощь}\nПродолжить: {шаг}\nПовторить: {повтор}\nКОНЕЦ";
 'use strict';
@@ -3297,6 +3301,7 @@ function localFailure(e){
  if(webStore)webStore.fatal=e;updateStatus()
 }
 function saveWeb(code){
+ if(channel51)label51("Изменения ещё не переданы · дождись синхронизации");
  db.changed=Date.now();db.rev++;
  let v=webStore;
  return v.save(db,code).then(()=>schedule4(1200)).catch(localFailure)
@@ -3324,7 +3329,7 @@ async function backupsWeb(){
 }
 function cloudBox(){
  let v=webStore;
- box('Журнал и перенос · 5.0.1',call('<strong id="syncNow"></strong><p id="nPending"></p>')+
+ box('Журнал и перенос · 5.1.3',call('<strong id="syncNow"></strong><p id="nPending"></p>')+
  (waiting4?go('Сохранить и обновить','update4'):'')+storageHelp()+
  (v?.owner?row(go('Сверить сейчас','verify'),v.issue?btn('Сравнить версии','compare'):'',btn('Первый перенос','wizard')):'')+
  row(btn('Скачать JSON','export'),btn('Открыть JSON','pickJson'),btn('Копии','backup'),!v?btn('До перехода на 4.0','pre4')+btn('До исправления ответа','pre41')+btn('До восстановления пропуска','pre42'):'')+
@@ -3405,6 +3410,7 @@ async function verify4(retry=0){
  if(v.issue)return compare4();
  try{
   await v.exchange(remote4);
+  guard51();
   if(v.closed)return;
   authMessage='';needsLogin=false;v.checked=true;
   if(v.issue){render();compare4()}
@@ -3417,6 +3423,7 @@ async function verify4(retry=0){
  }finally{updateStatus()}
 }
 function lock4(){
+ stop51(true);
  signedOut=true;webStore?.close();db=null;closeBox();$('app').innerHTML='';$('paper').innerHTML='';location.replace(new URL('./',location.href))
 }
 async function leave4(drop){
@@ -3426,7 +3433,7 @@ async function leave4(drop){
  if(storageProblem&&!confirm('Есть несохранённые данные. Если ещё не выгрузил JSON, нажми «Отмена». Всё равно выйти?'))return;
  if(!confirm((v.count?'Есть неотправленные изменения. Сначала выгрузи JSON. ':'')+(drop?'Удалить местный журнал, очередь и снимки? Сервер останется без изменений.':'Выйти на этом устройстве? Журнал и очередь останутся до входа владельца.')))return;
  if(drop&&!confirm('Удалить эту локальную копию без возможности отменить?'))return;
- signedOut=true;localStorage.setItem(space+'logout','1');localStorage.removeItem(space+'trusted');v.close();db=null;closeBox();$('app').innerHTML='';$('paper').innerHTML='';
+ stop51(true);signedOut=true;localStorage.setItem(space+'logout','1');localStorage.removeItem(space+'trusted');v.close();db=null;closeBox();$('app').innerHTML='';$('paper').innerHTML='';
  if(drop){
   let req=indexedDB.deleteDatabase(v.name);req.onblocked=()=>{$('warning').textContent='Для удаления закрой остальные вкладки приложения.'};
   try{await idbResult(req)}catch{alert('Не удалось удалить локальные данные.')}
@@ -3462,7 +3469,7 @@ function rpc4(id){
   if(error)throw Object.assign(Error('rpc'),{status:error.code==='42501'?403:status});
   return result
  }
- return {read:revision=>call('opora_read',{since_rev:revision,client_version:4}),apply:packet=>call('opora_apply',{packet})}
+ return {tutor:(op,args)=>call('opora_tutor_owner',{op,args}),read:revision=>call('opora_read',{since_rev:revision,client_version:4}),apply:packet=>call('opora_apply',{packet})}
 }
 async function account4(){
  let url=new URL(location.href),code=url.searchParams.get('code'),bad=url.searchParams.has('error')||url.hash.includes('error')||url.hash.includes('access_token');
@@ -3578,6 +3585,305 @@ async function init(){
  }
 }
 
+// Live is optional. No secret, session ID or journal copy is stored in the PWA.
+let channel51=null,opening51=null,notes51=[],offset51=0,filter51='';
+function owner51(){
+ return !!(webStore?.owner&&remote4?.tutor&&!webStore.closed&&!signedOut&&!needsLogin&&db)
+}
+function ready51(){
+ const v=webStore;
+ return owner51()&&navigator.onLine&&v.checked&&v.head.confirmed&&v.head.profileId&&!v.issue&&!v.fatal&&!v.busy&&!v.pending&&!v.count&&!recovery&&!storageProblem
+}
+function eligible51(){
+ const r=db&&current();
+ return !!(r&&page==='task'&&!run().end&&!restricted()&&!r.pending&&!r.uncertain&&!r.unscored&&!disputed(r)&&!r.forgot&&course[r.x.id]&&r.x.t!==99)
+}
+function snapshot51(r,notebook){
+ const x=r.x,id=x.id,zid=id==='M8'&&powerSkills5[x.t]?.[0]||x.t,h=skillProfile(id);
+ const z=h.path.find(z=>z.t===zid)||h.writing||h.next,clip=(s,n)=>String(s||'').slice(0,n);
+ const matches=q=>q.x.id===id&&q.code!==r.code&&!q.pending&&!q.uncertain&&!q.unscored&&!disputed(q)&&
+   (id==='M8'&&powerSkills5[q.x.t]||[q.x.t]).includes(zid);
+ const past=orderedEvents(records().filter(q=>matches(q)&&(first(q)||q.difficulty)));
+ const attempts=r.attempts.slice(-3).map(a=>({answer:clip(a.answer,120),correct:a.ok,help:a.assisted,day:a.day}));
+ const mistakes=past.filter(q=>q.forgot||!first(q)?.ok).slice(-3).map(q=>({
+  date:q.difficulty?.day||first(q)?.day,question:clip(q.x.q,160),answer:clip(first(q)?.answer,80),
+  skipped:!!q.forgot,hypothesis:mistake5(q)?.[0]||'unknown',self:feelings5[q.feeling5]||null
+ }));
+ const history={independent:z.wins||0,errors:z.miss||0,help:z.help||0,skips:z.skips||0,
+   lastSuccess:z.lastWin||null,lastIssue:z.lastMiss||null,selfReports:(z.reports||[]).slice(-3).map(f=>({day:f.day,mark:feelings5[f.value],method:f.method})),due:h.due};
+ const question={title:title(id),question:clip(x.q,600),unit:clip(x.unit,36),options:x.options?.slice(0,6).map(o=>clip(o,120)),
+  answer:clip(r.answer,280),attempts,hints:hintsFor(x).slice(0,r.hint).map(s=>clip(s,220)),solutionOpened:!!r.seen,
+  points:r.points?.slice(0,4),graph:x.iv?{points:[1,2,3,4].map(i=>[i*x.iv.step,i*x.iv.step*x.iv.R])}:undefined,
+  notebook:notebook?{draft:clip(r.draft,750),reasoning:clip(r.reasoning,240),notes:r.notes.slice(-2).map(n=>clip(n.text,180))}:undefined};
+ const context={phase:z.phase,step:z.title,state:h.state,completed:h.count,total:h.path.length,
+  prerequisite:r.role5==='foundation',self:feelings5[r.feeling5]||null,application:!!x.rubric};
+ const next={step:h.next.title,reason:h.reason,confirmation:'Новый пример без помощи после разбора.'};
+ return {task:r.code,topic:id,skill:id+'.'+zid,question,context,history,mistakes,next}
+}
+const liveErrors51={unpaired:'Сначала подключи личный плагин в настройках.',stale:'Версия задания изменилась. Дождись синхронизации и открой задачу заново.',profile:'Сначала синхронизируй журнал.',busy:'Другая задача уже открыта для Live. Закрой доступ в настройках или дождись завершения.',ended:'Доступ завершён. Открой задачу для Live снова.',changed:'Запись уже изменена. Обнови список.',invalid:'Проверь длину и содержание записи.'};
+async function ownerCall51(op,data={}){
+ if(!owner51()||!navigator.onLine)throw Error('offline');
+ const v=webStore,res=await remote4.tutor(op,{profile:v.head.profileId,...data});
+ if(v!==webStore||!owner51())throw Error('offline');
+ if(res?.error)throw Error(res.error);
+ if(!res)throw Error('rpc');
+ return res
+}
+function problem51(e){
+ return liveErrors51[e.message]||(!navigator.onLine?'Нет сети. Урок доступен без Live.':'Связь с репетитором недоступна. Проверь вход, подключение и настройку 5.1. Урок можно продолжить.')
+}
+function liveStatus51(){
+ return channel51?channel51.message:''
+}
+function label51(text){
+ if(channel51)channel51.message=text;
+ const node=$('liveState51');if(node)node.textContent=text
+}
+function stop51(silent=false){
+ const c=channel51;if(!c)return;
+ channel51=null;clearInterval(c.timer);
+ if(c.nextMode)return endNext(c,silent);
+ if(owner51())ownerCall51('stop',{generation:c.generation,lease:c.lease}).catch(()=>{if(!silent)toast('Нет подтверждения остановки. Последний снимок доступен до 35 секунд после приёма.')});
+ if(!silent&&page==='task')render()
+}
+function guard51(){
+ if(channel51?.nextMode)return nextGuard(channel51);
+ if(channel51&&(!owner51()||!eligible51()||current().code!==channel51.code||channel51.profile!==webStore.head.profileId))stop51(true)
+}
+async function pulse51(c){
+ if(c!==channel51||c.inflight)return;
+ guard51();if(c!==channel51)return;
+ if(Date.now()>c.until){stop51();toast('Сеанс Live завершён.');return}
+ if(!ready51()){label51('Пауза · изменения ещё не переданы. Дождись синхронизации.');return}
+ if(c.next>Date.now()&&c.rev===webStore.head.revision)return;
+ c.inflight=true;
+ const revision=webStore.head.revision;
+ try{
+  const result=await ownerCall51(c.sent?'refresh':'start',{generation:c.generation,lease:c.lease,revision,snapshot:snapshot51(current(),c.book)});
+  if(channel51!==c){await ownerCall51('stop',{generation:c.generation,lease:c.lease});return}
+  c.sent=true;c.rev=revision;c.next=Date.now()+10000;
+  label51(ready51()&&revision===webStore.head.revision?'Передано · '+new Date().toLocaleTimeString('ru-RU')+' · '+Math.ceil(result.seconds/60)+' мин осталось':'Пауза · жду сохранения')
+ }catch(e){
+  if(channel51!==c)return;
+  if(e.message==='stale'){schedule4(0);c.next=Date.now()+2500;label51('Задача изменилась. Проверяю синхронизацию.');return}
+  stop51();toast(problem51(e))
+ }finally{c.inflight=false}
+}
+function livePanel51(r){
+ if(channel51?.nextMode)return nextPanel(channel51,r);
+ if(!eligible51()||!owner51())return '';
+ if(channel51?.code===r.code)return '<section class="live51">'+between('<strong>Live · '+esc(r.code)+'</strong>',btn('Остановить','liveStop'))+
+ '<p id="liveState51" role="status">'+esc(liveStatus51())+'</p><small>'+(channel51.book?'С тетрадью':'Без тетради')+' · Скажи «Посмотри задачу в Опоре. Подскажи первый шаг».</small></section>';
+ return (nextNotice?'<p role="status">'+esc(nextNotice)+'</p>':'')+nextOffer()+'<div class="offer51">'+btn('Обсудить в Live','liveAsk')+(r.attempts.filter(a=>!a.ok).length>=2?' <small>Можно попросить разобрать один трудный шаг.</small>':'')+'</div>'
+}
+function resetLiveDialog51(){
+ opening51=null;
+ const key=$('pair51');
+ if(key){key.value='';key.remove()}
+}
+function liveAsk51(){
+ if(!eligible51()||!owner51())return;
+ const r=current();
+ box('Обсудить одну задачу',call('<strong>'+esc(title(r.x.id))+' · '+esc(r.code)+'</strong><p>'+esc(r.x.q)+'</p>')+
+ '<p>Личный плагин увидит условие, ввод, попытки, открытые подсказки, этап и сводку по навыку. Даже без тетради доступны до 3 прошлых заданий с твоими ответами и до 5 записей репетитора по этому навыку.</p>'+
+ '<p>После синхронизации снимок обновляется примерно каждые 10 секунд, в том числе в фоне, до 20 минут. При потере связи доступ сохраняется до 35 секунд с приёма последнего снимка. Смена задачи завершает сеанс.</p>'+
+ '<label><input id="book51" type="checkbox"> Передать также черновик, объяснение и две последние заметки этой задачи</label>'+
+ '<p>Не добавляй личные данные. Открытие задачи для разбора считается помощью при следующей попытке. После разбора закрепи шаг на новом примере самостоятельно.</p>'+
+ row(go('Открыть доступ · 1 задача','liveStart '+r.code),link('Настройки Live','liveSettings'))+
+ '<p id="liveError51" role="alert"></p>');
+ const node=$('book51'),btn=$('modal').querySelector('[data-a^="liveStart "]');
+ node.onchange=()=>{if(opening51?.node===node)opening51=null};
+ // Pin the grant before enabling confirmation. A delayed preflight must not
+ // silently adopt a later grant after stop-all or re-pair.
+ btn.disabled=true;
+ ownerCall51('permit').then(h=>{node.grant51=h.generation}).catch(e=>{node.issue51=e})
+ .finally(()=>{if(node.isConnected)btn.disabled=false})
+}
+async function start51(code){
+ const node=$('book51');
+ if(!node||opening51||channel51||!eligible51()||current().code!==code)return;
+ const book=node.checked,store=webStore,generation=node.grant51;
+ const request=opening51={node};
+ const valid=()=>opening51===request&&node===$('book51')&&node.isConnected&&$('modal').open&&node.checked===book&&
+   !channel51&&webStore===store&&owner51()&&eligible51()&&current().code===code;
+ try{
+  if(node.issue51)throw node.issue51;
+  if(!generation)throw Error('unpaired');
+  if(!ready51()){await store.chain;if(!valid())return;await verify4();if(!valid())return}
+  if(!ready51())throw Error('profile');
+  const h=await ownerCall51('history',{topic:current().x.id});
+  if(!valid())return;
+  if(!h.paired)throw Error('unpaired');
+  if(h.generation!==generation)throw Error('ended');
+  if(h.active)throw Error('busy');
+  if(!ready51())throw Error('profile');
+  const r=current();r.localHelp=true;
+  const c=channel51={code,profile:store.head.profileId,lease:uuid4(),generation,book,until:Date.now()+1200000,message:'Жду синхронизации…'};
+  c.timer=setInterval(()=>pulse51(c),1500);
+  closeBox();render();await save(code);if(c!==channel51)return;await verify4();await pulse51(c)
+ }catch(e){if(valid())$('liveError51').textContent=problem51(e)}
+ finally{if(opening51===request)opening51=null}
+}
+const kinds51={help:'Помощь',observation:'Наблюдение',review:'Предложено повторить'};
+function note51(n,i){
+ const b=n.body;
+ return '<article class="note51"><small>'+esc(n.skill)+' · '+esc(n.task)+' · '+esc(new Date(n.created).toLocaleDateString('ru-RU'))+'</small><h3>'+esc(kinds51[n.kind])+'</h3>'+
+ '<p>'+esc(b.text)+'</p><small>'+(n.edited?'Исправлено владельцем':b.confidence==='reported'?'Со слов ученика':'Предположение репетитора')+' · без баллов</small>'+
+ row(link('Исправить','liveEdit '+i),link('Удалить','liveDelete '+i))+'</article>'
+}
+async function liveSettings51(offset=0,topic=''){
+ box('Личный репетитор', '<div id="history51" role="status">Загружаю записи…</div>');
+ const node=$('history51');
+ try{
+  const h=await ownerCall51('history',{offset,topic:topic||null});
+  if(!node.isConnected)return;
+  notes51=h.notes;offset51=offset;filter51=topic;
+  node.innerHTML='<p>Доступ · '+(h.active?'открыта одна задача':h.paired?'задачи закрыты':'выключен')+'</p>'+
+   '<p>Открой урок и нажми «Обсудить в Live». На телефоне попроси ChatGPT посмотреть задачу через личный плагин «Опора». Без сети используй обычную карточку репетитора.</p>'+
+   row(h.paired?btn('Закрыть задачу на всех устройствах','liveEnd'):'',h.paired?btn('Отозвать доступ','liveRevoke'):go('Создать ключ связи','livePair'))+
+   '<hr><h3>Записи репетитора</h3><small>Хранятся отдельно в облаке. Не входят в резервный JSON и не меняют оценки.</small>'+
+   row(link('Все темы','liveSettings'),current()?link('Текущая тема','liveTopic'):'',link('Обновить','liveRefresh'))+
+   (topic?'<strong>'+esc(title(topic))+'</strong>':'')+(notes51.map(note51).join('')||'<p>Записей пока нет.</p>')+
+   row(offset?link('Новее','liveNewer'):'',notes51.length===20?link('Старее','liveOlder'):'')
+ }catch(e){if(node.isConnected)node.textContent=problem51(e)}
+}
+async function liveAction51(k,v){
+ try{
+  if(k==='liveAsk')return liveAsk51();
+  if(k==='liveStart')return await start51(v);
+  if(k==='liveNextAsk')return nextAsk();
+  if(k==='liveNextStart')return $('nextError')?.begin?.();
+  if(k==='liveNextHelp'&&channel51?.nextMode&&current()?.code===v){current().localHelp=true;save(v);render();toast('Помощь отмечена');return}
+  if(k==='liveStop')return stop51();
+  if(k==='liveSettings')return await liveSettings51();
+  if(k==='liveTopic')return await liveSettings51(0,current()?.x.id);
+  if(k==='liveNewer'||k==='liveOlder')return await liveSettings51(Math.max(0,offset51+(k==='liveOlder'?20:-20)),filter51);
+  if(k==='livePair'){
+   if(!ready51())throw Error('profile');
+   if(!confirm('Создать новый ключ только для личного плагина? Старый доступ будет отключён.'))return;
+   const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join(''),token=hex(crypto.getRandomValues(new Uint8Array(32)));
+   const hash=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
+   await ownerCall51('pair',{hash});stop51(true);
+   box('Однократная настройка','<p>Вставь ключ в секрет OPORA_TICKET личного сервера Sites. Не отправляй его в чат и не сохраняй в заметках. После закрытия окна здесь он больше не появится.</p><input type="password" id="pair51" readonly autocomplete="off" aria-label="Ключ связи">'+row(btn('Скопировать ключ','liveCopy'),link('Закрыть','close')));
+   $('pair51').value=token;return
+  }
+  if(k==='liveCopy'){await navigator.clipboard.writeText($('pair51').value);toast('Скопировано. После настройки очисти буфер обмена.');return}
+  if(k==='liveRevoke'||k==='liveEnd'){
+   if(k==='liveRevoke'&&!confirm('Отключить плагин на всех устройствах? История останется.'))return;
+   stop51(true);await ownerCall51(k==='liveEnd'?'stop':'revoke');render()
+  }
+  if(k==='liveEdit'||k==='liveDelete'){
+   const n=notes51[+v];if(!n)return;
+   const edit=k==='liveEdit',value=edit?prompt('Текст наблюдения · до 240 знаков',n.body.text):'';
+   if(edit&&(!value?.trim()||value.length>240)||!edit&&!confirm('Удалить эту запись репетитора на всех устройствах?'))return;
+   await ownerCall51(edit?'edit':'delete',{id:n.id,edited:n.edited,text:value})
+  }
+  return await liveSettings51(offset51,filter51)
+ }catch(e){toast(problem51(e))}
+}
+
+// «Некст»: short-lived, per-tab access. No grant is restored from storage.
+let nextNotice='',nextEnding=null;
+function nextEligible(){
+ return owner51()&&eligible51()&&run().mode===0&&!run().paper
+}
+function nextOffer(){
+ return nextEligible()?'<div class="nextOffer">'+btn('Некст · 10 минут','liveNextAsk')+'<small>Только условия этого занятия</small></div>':''
+}
+function nextTime(c){
+ const n=Math.max(0,Math.ceil((c.until-Date.now())/1000));
+ return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+}
+function nextPanel(c,r){
+ return '<section class="live51 nextPanel">'+between('<strong>Некст · '+esc(r.code)+' · <span id="nextClock">'+nextTime(c)+'</span></strong>',btn('Стоп','liveStop'))+
+ '<p id="liveState51" role="status">'+esc(c.message)+'</p><small>Только условие · без записи. Скажи «Некст» после обновления.</small>'+
+ (!r.locked&&!r.done&&!r.localHelp?link('Получил подсказку','liveNextHelp '+r.code):'')+'</section>'
+}
+function nextAsk(){
+ if(channel51||nextEnding||!nextEligible())return;
+ const id=run().id,code=current().code,v=webStore;
+ box('Некст · одно занятие',call('<strong>10 минут · только чтение</strong><p>Ты переключаешь задачи на ПК. На «Некст» попроси Live заново получать условие через Опору. Голос не нажимает «Дальше».</p>')+
+ '<p>Плагин увидит код, текст, единицы и видимые варианты. Ввод, ответы из ключа, тетрадь, история и запись наблюдений закрыты. Камерой управляешь отдельно в голосовом чате.</p>'+
+ '<p>Если Live помог, нажми «Получил подсказку» до проверки. Простое чтение не влияет на оценку.</p>'+
+ '<p>Выход из занятия завершит сеанс. При обрыве связи последнее условие может быть доступно до 15 секунд после приёма сервером. Уже прочитанное остаётся в чате.</p>'+
+ row(go('Передавать условия · 10 минут','liveNextStart'),btn('Отмена','close'))+'<p id="nextError" role="alert"></p>');
+ const node=$('nextError'),button=$('modal').querySelector('[data-a="liveNextStart"]');
+ button.disabled=true;
+ const valid=()=>node.isConnected&&$('modal').open&&v===webStore&&nextEligible()&&run().id===id&&current().code===code&&!channel51&&!nextEnding;
+ ownerCall51('permit').then(h=>{
+  if(!valid())return;
+  if(!h.generation){node.textContent=liveErrors51.unpaired;return}
+  button.disabled=false;
+  node.begin=async()=>{
+   if(!valid()||button.disabled)return;
+   button.disabled=true;
+   try{
+    await v.chain;if(!valid())return;await verify4();if(!valid())return;
+    if(!ready51())throw Error('profile');
+    const c=channel51={nextMode:true,id,code,store:v,profile:v.head.profileId,generation:h.generation,lease:uuid4(),
+     seq:0,next:0,until:Date.now()+600000,message:'Обновляется…'};
+    nextNotice='';closeBox();render();
+    c.timer=setInterval(()=>nextPulse(c),500);await nextPulse(c)
+   }catch(e){if(valid()){node.textContent=problem51(e);button.disabled=false}}
+  }
+ }).catch(e=>{if(valid())node.textContent=problem51(e)})
+}
+function nextGuard(c){
+ if(!nextEligible()||webStore!==c.store||webStore.head.profileId!==c.profile||run().id!==c.id){
+  stop51(true);return false
+ }
+ if(c.code!==current().code){
+  c.code=current().code;c.next=0;c.message='Обновляется…';schedule4(0);
+  if(c.sent){
+   const seq=++c.seq;
+   ownerCall51('next_pause',{generation:c.generation,lease:c.lease,run:c.id,seq}).catch(()=>{
+    if(c===channel51&&seq===c.seq)label51('Обновляется… Пока не запрашивай задачу.')
+   })
+  }
+ }
+ return true
+}
+async function nextPulse(c){
+ if(c!==channel51||!nextGuard(c))return;
+ const clockNode=$('nextClock');if(clockNode)clockNode.textContent=nextTime(c);
+ if(Date.now()>=c.until||c.expires&&Date.now()>=c.expires){stop51();return}
+ if(c.inflight)return;
+ if(!ready51()){label51('Обновляется… Дождись синхронизации.');return}
+ const revision=webStore.head.revision,task=c.code;
+ if(c.next>Date.now()&&c.rev===revision)return;
+ c.inflight=true;
+ const at=Date.now();
+ try{
+  const result=await ownerCall51(c.sent?'next_tick':'next_start',{generation:c.generation,lease:c.lease,revision,run:c.id,seq:++c.seq,task});
+  if(c!==channel51)return;
+  c.sent=true;c.rev=revision;c.next=task===c.code?at+5000:0;c.expires=at+15000;
+  c.until=Math.min(c.until,at+(result.seconds+1)*1000);
+  if(!nextGuard(c))return;
+  label51(task===c.code&&ready51()&&revision===webStore.head.revision?'Передано · '+task:'Обновляется…')
+ }catch(e){
+  if(c!==channel51)return;
+  if(e.message==='ended'&&task!==c.code)return;
+  if(e.message==='stale'){label51('Обновляется…');schedule4(0);return}
+  c.issue=problem51(e);stop51()
+ }finally{c.inflight=false}
+}
+function endNext(c,silent){
+ nextEnding=c;nextNotice='Останавливаю передачу…';
+ const fallback='Остановка не подтверждена. Снимок действует до 15 секунд после приёма. Проверь доступ в настройках Live.';
+ let timer;
+ const done=ok=>{
+  if(nextEnding!==c)return;
+  clearTimeout(timer);nextEnding=null;
+  nextNotice=(c.issue?c.issue+' ':'')+(ok?'Некст остановлен. Сервер подтвердил закрытие.':fallback);
+  if(page==='task'&&db&&!channel51)render();
+  toast(nextNotice)
+ };
+ timer=setTimeout(()=>done(false),6000);
+ ownerCall51('stop',{generation:c.generation,lease:c.lease,next:true}).then(r=>done(r.ok===true),()=>done(false));
+ if(!silent&&page==='task'&&db)render()
+}
+if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('pagehide',()=>{if(channel51?.nextMode)stop51(true)});
+
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
  math=s=>esc(s).replace(/(\d+)\/(\d+)/g,'<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\^([−-]?\d+)/g,'<sup>$1</sup>');
 const paths={home:'M3 10L12 3 21 10V21H14V14H10V21H3Z',book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',pen:'M4 16L17 3 21 7 8 20 3 21Z M14 6L18 10',err:'M6 3H19V21L12 16 5 21V3Z M12 7V10 M12 13v.2',chart:'M4 20V12M12 20V4M20 20V8',gear:'M10 2H14L15 5 18 6 21 6 23 10 20 12 21 16 18 20 15 19 13 22H10L8 19 5 20 2 16 4 12 2 9 5 5 8 6Z M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12',ref:'M5 18V5Q5 3 8 3H20V17H8A2 2 0 0 0 8 21H20V17M9 8H16M9 12H14',arrow:'M3 12H21M14 5L21 12 14 19',right:'M9 5L16 12 9 19',close:'M5 5L19 19M19 5L5 19',clock:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14',M:'M2 14H6L10 21 14 4H23M16 11L22 17M22 11L16 17',P:'M14 2L4 14H11L10 22 20 9H13Z',cal:'M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 14H10M14 14H16M8 17H10',target:'M21 12A9 9 0 1 1 12 3M16 12A4 4 0 1 1 12 8M12 12L21 3M17 3V7H21'};
@@ -3610,6 +3916,7 @@ function scenery(){
 }
 function show(p='home',v=''){closeBox();page=p;param=v;render();window.scrollTo(0,0)}
 function render(){
+ guard51();
  if(!db)return recoveryPage();
  document.documentElement.dataset.theme=db.prefs.theme;$('warning').textContent=storageProblem;
  let active=page==='lesson'?'book':page==='passport'?'chart':page==='task'?'pen':page;
@@ -3618,9 +3925,9 @@ function render(){
  if(agenda&&$('modal').open)agendaDay(Number(agenda.dataset.agenda))
 }
 function box(name,body,cl=''){
- let d=$('modal');d.className=cl;d.innerHTML=between('<h2>'+esc(name)+'</h2>',icon('close','Закрыть','close'))+body;if(!d.open)d.showModal();d.scrollTop=0
+ resetLiveDialog51();let d=$('modal');d.className=cl;d.innerHTML=between('<h2>'+esc(name)+'</h2>',icon('close','Закрыть','close'))+body;if(!d.open)d.showModal();d.scrollTop=0
 }
-function closeBox(){if($('modal').open)$('modal').close();$('modal').innerHTML=''}
+function closeBox(){resetLiveDialog51();if($('modal').open)$('modal').close();$('modal').innerHTML=''}
 function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3500)}
 function dateText(date=day()){return new Date(date+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}
 const daysRU=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
@@ -3779,7 +4086,7 @@ function task(){
  (graded?'':row(...checks.map((s,i)=>btn(s,'confidence '+i,r.confidence===s?'active':''))))+feedbackHTML+(!strict&&graded?reflection5(r):'')+
  '<hr>'+row(graded?go(next,'next '+r.code):go(strict?'Записать ответ':x.rubric?'Сверить с образцом':'Проверить','submit '+r.code),!graded?link('Не помню','forgot '+r.code):'',!graded?link('Отложить','defer '+r.code):'',feedback&&!a.path5?link('Решить похожую','append '+r.code):'')+
  (a.path5&&graded?row(btn('Ещё один пример','more5 '+r.code),link('Завершить занятие сейчас','finish')):'')+(!strict?alternativeHTML(r):'')+(first(r)&&!strict?row(link('Моя заметка','note '+r.code),link('Нужна перепроверка','dispute '+r.code)):'');
- return between(tag(mode+' · '+(a.i+1)+' из '+a.codes.length),link('Сохранить и выйти','exit'))+'<progress max="'+a.codes.length+'" value="'+a.i+'"></progress>'+heading(l.title)+taskGuide5(a,r)+(a.warmup?link('Разминка и весы · план на 30 минут','warmup'):'')+'<div class="split workspace">'+card(question)+card(answer)+'</div>'+detail('Все задания занятия',row(...a.codes.map((c,i)=>btn((i+1)+(byCode(c).forgot?' · пропуск':byCode(c).done?' •':''),'jump '+i,a.i===i?'active':''))))+(strict?link('Сдать работу сейчас','finish'):'')
+ return between(tag(mode+' · '+(a.i+1)+' из '+a.codes.length),link('Сохранить и выйти','exit'))+'<progress max="'+a.codes.length+'" value="'+a.i+'"></progress>'+heading(l.title)+livePanel51(r)+taskGuide5(a,r)+(a.warmup?link('Разминка и весы · план на 30 минут','warmup'):'')+'<div class="split workspace">'+card(question)+card(answer)+'</div>'+detail('Все задания занятия',row(...a.codes.map((c,i)=>btn((i+1)+(byCode(c).forgot?' · пропуск':byCode(c).done?' •':''),'jump '+i,a.i===i?'active':''))))+(strict?link('Сдать работу сейчас','finish'):'')
 }
 function nextQuestion(a,r){
  if(!r.processed&&!r.defer){refine(a,r);r.processed=true}
@@ -3960,7 +4267,7 @@ function weekly(){
 }
 function settings(){
  let p=db.prefs;
- return heading('Настройки')+'<div class="split">'+card('<h2>Учебная неделя</h2>'+row(...[1,2,3,4,5,6,0].map(i=>btn(daysRU[i],'day '+i,p.days.includes(i)?'active':'')))+'<hr>'+seg([10,30,60].map(n=>[n,n+' мин']),p.minutes,'time')+'<label>Будущая цель<input id="goal" value="'+esc(p.goal)+'"></label><label>Интервалы повторения, дни<input id="intervals" value="'+p.intervals.join(', ')+'"></label><p>Приоритетные темы</p>'+p.stars.map(id=>link(title(id),'topic '+id)).join('')+btn('Выбрать в программе','go book')+'<hr>'+seg([['light','Светлая'],['dark','Тёмная']],p.theme,'theme'))+
+ return heading('Настройки')+(owner51()?card('<h2>Личный репетитор</h2><p>Доступ только по запросу, для одной задачи. Здесь можно проверить записи и отключить связь.</p>'+btn('Доступ и наблюдения','liveSettings')):'')+'<div class="split">'+card('<h2>Учебная неделя</h2>'+row(...[1,2,3,4,5,6,0].map(i=>btn(daysRU[i],'day '+i,p.days.includes(i)?'active':'')))+'<hr>'+seg([10,30,60].map(n=>[n,n+' мин']),p.minutes,'time')+'<label>Будущая цель<input id="goal" value="'+esc(p.goal)+'"></label><label>Интервалы повторения, дни<input id="intervals" value="'+p.intervals.join(', ')+'"></label><p>Приоритетные темы</p>'+p.stars.map(id=>link(title(id),'topic '+id)).join('')+btn('Выбрать в программе','go book')+'<hr>'+seg([['light','Светлая'],['dark','Тёмная']],p.theme,'theme'))+
  card('<h2>Данные и перенос</h2>'+storageHelp()+btn('Управление журналом','cloud')+''+row(go('Скачать JSON','export'),btn('Восстановить','restore'))+'<input type="file" id="json" accept=".json,application/json" style="display:none">'+row(link('Предыдущая копия','backup'),webStore?.owner?'':link('Сбросить данные','reset'))+'<hr><p id="offline">'+(offline?'PWA готово к работе без сети.':location.protocol==='file:'?'Локальная версия. Интернет не нужен.':'Проверяем автономный режим…')+'</p>'+detail('Установка на iPhone','Открой HTTPS-адрес в Safari → Поделиться → На экран «Домой» → Открыть как веб-приложение. Запусти значок один раз с сетью и дождись готовности в настройках.'))+'</div>'
 }
 function download(name,data,type='application/json'){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}
@@ -4030,7 +4337,7 @@ function reference(){
  ].map(([k,s])=>detail(k,s)).join('')+detail('Примеры по темам',ordered().filter(l=>l.id[0]!=='R').map(l=>detail(l.title,math(l.example))).join('')))
 }
 function action(k,v='',w=''){
- let p=db?.prefs,r=db&&byCode(v);if(cloudAction(k,v,w))return;
+ let p=db?.prefs,r=db&&byCode(v);if(k.startsWith('live')&&k!=='live')return liveAction51(k,v);if(cloudAction(k,v,w))return;
  switch(k){
  case 'agenda':return agendaDay(+v);
  case 'follow':{
@@ -4157,4 +4464,7 @@ window.visualViewport?.addEventListener('resize',()=>{
  document.body.classList.toggle('keyboard',open);
  if(open&&document.activeElement.matches('input,textarea'))document.activeElement.scrollIntoView({block:'center'})
 });
+
+$('modal').addEventListener('cancel',resetLiveDialog51);
+$('modal').addEventListener('close',()=>{if(!$('modal').open)resetLiveDialog51()});
 </script></body></html>

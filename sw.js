@@ -1,5 +1,5 @@
 const assets=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./sdk.js'];
-const prefix='opora4:'+encodeURIComponent(self.registration.scope)+':',version=prefix+'289a873838c4';
+const prefix='opora4:'+encodeURIComponent(self.registration.scope)+':',version=prefix+'805f84635c6c';
 const allow=new Set(assets.map(url=>new URL(url,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll([...allow].map(url=>new Request(url,{cache:'reload',credentials:'omit',redirect:'error'}))))));
 self.addEventListener('message',e=>{if(e.data==='apply-update')e.waitUntil(self.skipWaiting())});

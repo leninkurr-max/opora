@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ub35KbICMgCsOH9XvxomcjsIkn6qhmCMBkUsX/JhaLM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://bhltfndhqeoymuusclwa.supabase.co"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CKJKAIQm8ppuThjDtWaJGzXPE29jttgslVcwitwwsCU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://bhltfndhqeoymuusclwa.supabase.co"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#106f60"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png">
 <title>Опора 5.1.3 · Некст · Персональная школа</title><style>*{box-sizing:border-box}
@@ -2043,6 +2043,9 @@ const startHints={
  'К какой части можно задать вопрос от другой?|Если зависимая часть в конце, ищи границу прямо перед её союзом.']
 };
 function hintsFor(x){
+ // Old M8 cards carry the original example in their saved hints.
+ if(x.id==='M8'&&(x.t===13||x.t===16)&&Number.isInteger(x.n)&&x.hints?.[0]===powerGuide[9][3])
+  return [powerScaleHint(x.t-4,x.n),...x.hints.slice(1)];
  if(x.hints)return x.hints;
  if(x.id==='M2'&&x.t===1)return ['Какие знаменатели у двух дробей?','Сначала найди общую сетку. При сложении оставь её размер и сложи только числители.'];
  if(/поправку со знаком/.test(x.q))return ['Какую величину просили найти до проверки черновика?','Вычти записанный результат из рассчитанного тобой значения. Проверь знак изменения.'];
@@ -2386,9 +2389,18 @@ const powerGuide=[
  ['Приставки единиц','Приставка заменяет множитель. Кило означает 10^3, милли — 10^−3, микро — 10^−6.','8 кОм = 8000 Ом. 80 мА = 0,08 А. 80 мкВ = 0,00008 В. Для обратного перевода дели на множитель.','Запиши приставку словами. В одной тысячной тысяча миллионных. Поэтому милли и микро различаются в тысячу раз.'],
  ['Показания приборов','Перед сравнением приведи показания к одной единице. Направление изменения выбери по вопросу.','Было 600 мкВ, стало 2 мВ. В микровольтах это 2000 − 600 = 1400 мкВ. В вольтах прирост равен 0,0014 В.','Перепиши обе строки с одинаковыми буквами справа. Лишь затем сравни числа.']
 ];
+function powerScaleHint(t,n){
+ if(t===12){
+  const a=3+n%7,c=4+Math.floor(n/7)%6;
+  return `Вырази оба числа в десятитысячных. В одной тысячной десять десятитысячных. Поэтому умножь ${a} на 10, затем прибавь ${c}. Сколько знаков после запятой нужно для десятитысячных?`;
+ }
+ const c=2+n%8,p=2+(1+Math.floor(n/8))%4;
+ const unit='⁰¹²³⁴⁵⁶';
+ return `Приведи оба числа к 10${unit[p]}. При переходе от 10${unit[p+1]} к 10${unit[p]} единица счёта уменьшается в 10 раз. Поэтому умножь ${c} на 10, затем вычти 1. Сохрани общий множитель 10${unit[p]}.`;
+}
 function powerExercise(t,n){
  const b=2+n%6,k=2+Math.floor(n/6)%3,D=10**k,j=2+n%5,h=1+Math.floor(n/5)%4;
- const q=(question,a,why,unit='')=>num(question,a,why,unit,v=>Math.abs(v-a)<1e-12,{hints:[powerGuide[t===12?9:t>=13?10:t][3],powerGuide[t===12?9:t>=13?10:t][1]]});
+ const q=(question,a,why,unit='')=>num(question,a,why,unit,v=>Math.abs(v-a)<1e-12,{hints:[t===9||t===12?powerScaleHint(t,n):powerGuide[t>=13?10:t][3],powerGuide[t===12?9:t>=13?10:t][1]]});
  switch(t){
  case 0:return q('Вычисли '+b+'^'+k+'.',b**k,Array(k).fill(b).join('·')+' = '+b**k+'. Показатель задаёт число множителей.');
  case 1:{let a=12+Math.floor(n/2),p=2+n%6;return q('В числе '+a+'^'+p+' укажи '+(n%2?'основание.':'показатель.'),n%2?a:p,'Повторяем '+a+', всего множителей '+p+'.')}
